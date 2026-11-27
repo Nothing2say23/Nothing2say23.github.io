@@ -2,18 +2,22 @@
     #side-button.button-hover
         i.fas.fa-arrow-right
     .right-content
-        if theme.busuanzi.enable
-            include ./count/busuanzi.pug
         if theme.footer.stats.enable
             .footer-stats
-                span.site-uptime
-                    i.fas.fa-hourglass-half.article-icon(aria-hidden="true")
+                span
+                    span= _p('footer.total_visitors') + ': '
+                    span#site-total-visitors.footer-stat-value —
+                span
+                    span= _p('footer.total_views') + ': '
+                    span#site-total-views.footer-stat-value —
+                span
                     span= _p('footer.uptime') + ': '
-                    span#site-uptime --
-                span.footer-separator |
-                span.site-week
+                    span#site-uptime.footer-stat-value —
+                span
                     span= _p('footer.week_visits') + ': '
-                    span#site-week-visits 0
+                    span#site-week-visits.footer-stat-value —
+        else if theme.busuanzi.enable
+            include ./count/busuanzi.pug
         if theme.footer.since.enable
             - var now = new Date()
             - var nowYear = now.getFullYear()

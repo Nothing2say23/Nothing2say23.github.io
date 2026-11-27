@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "blog-visit-stats",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-01-01",
+  "vars": {
+    "BLOG_ORIGIN": "https://nothing2say23.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blog-visit-stats",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "observability": { "enabled": false }
+}

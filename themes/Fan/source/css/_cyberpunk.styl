@@ -82,6 +82,13 @@ body::after
 // ============ 顶部导航 ============
 #menu-outer
   position: relative
+  box-sizing: border-box
+  width: 100%
+  height: auto
+  min-height: 56px
+  align-items: center
+  gap: 12px
+  line-height: 1.25
   border-bottom: 1px solid rgba(0, 240, 255, 0.4) !important
   background: rgba(5, 6, 10, 0.6)
   box-shadow: 0 0 12px rgba(0, 240, 255, 0.35), 0 0 30px rgba(123, 47, 247, 0.25)
@@ -97,10 +104,8 @@ body::after
     pointer-events: none
 
 #menu-inner .menu-item
-  font-family: $pixel-read
-  font-size: 20px
-  letter-spacing: 1px
-  text-transform: uppercase
+  font-size: 15px
+  font-weight: 600
   transition: all 0.2s
   &:hover
     color: $color-theme !important
@@ -113,23 +118,35 @@ body::after
   color: $color-theme !important
 
 #now-time
-  font-family: $pixel-read
-  font-size: 18px
+  font-size: 14px
+  font-variant-numeric: tabular-nums
   color: $color-theme
 
+#menu-outer .right-info
+  display: flex
+  align-items: center
+  justify-content: flex-end
+  gap: clamp(8px, 2vw, 16px)
+  min-width: 0
+  white-space: nowrap
+  .title-name, #now-time
+    margin-left: 0
+
 @media screen and (max-width: 899px)
+  #menu-outer
+    min-height: 40px
+    padding-inline: 10px
+    gap: 8px
+    #menu-inner.min-menu-inner
+      top: 100%
   #menu-outer .right-info
-    display: flex
-    align-items: center
-    gap: clamp(6px, 2vw, 16px)
-    line-height: 1
-    white-space: nowrap
     .title-name
-      margin-left: 0
       font-size: clamp(16px, 5vw, 22px)
-    #now-time
-      margin-left: 0
-      font-size: clamp(14px, 4vw, 18px)
+      min-width: 0
+      overflow: hidden
+      text-overflow: ellipsis
+    .search, #now-time
+      flex-shrink: 0
 
 // ============ 卡片像素化 + 正文可读性 ============
 #recent-posts .recent-post-item,
@@ -215,10 +232,21 @@ body::after
 // ============ 页脚 ============
 #footer
   position: relative
+  box-sizing: border-box
+  width: 100%
+  height: auto
+  min-height: 41px
+  align-items: center
+  gap: 12px
+  padding-block: 7px
   border-top: 1px solid rgba(0, 240, 255, 0.4) !important
   background: rgba(5, 6, 10, 0.7)
-  font-family: $pixel-read
-  font-size: 15px
+  font-size: 13px
+  line-height: 1.4
+  font-variant-numeric: tabular-nums
+  #side-button
+    flex-shrink: 0
+    margin-top: 0
   &::before
     content: ''
     position: absolute
@@ -231,37 +259,41 @@ body::after
     pointer-events: none
   &::after
     content: ''
-    display: block
+    position: absolute
+    left: 16px
+    right: 16px
+    bottom: 0
     height: 6px
-    margin-top: 4px
     background-image: linear-gradient(90deg, $color-theme 0, $color-theme 4px, transparent 4px, transparent 10px)
     background-size: 10px 100%
     background-repeat: repeat-x
     opacity: 0.4
+    pointer-events: none
 
 #footer .right-content
+  margin-inline-start: auto
+  min-width: 0
   flex-wrap: wrap
+  justify-content: flex-end
   align-items: center
+  gap: 3px 14px
+  .busuanzi, .beian
+    margin: 0
 
 #footer .footer-stats
-  margin-right: 16px
-  .site-uptime
-    margin-right: 8px
-    #site-uptime
-      color: $color-theme
-  .footer-separator
-    margin: 0 8px
-    color: $color-sub-theme
-  .site-week
-    #site-week-visits
-      color: $color-theme
+  display: flex
+  flex-wrap: wrap
+  justify-content: flex-end
+  align-items: center
+  gap: 2px 8px
+  > span
+    white-space: nowrap
+  .footer-stat-value
+    color: $color-theme
 
 @media screen and (max-width: 899px)
   #footer
-    height: auto
-    min-height: .40rem
-    line-height: 1.4
-    padding-block: 6px
+    padding-inline: 10px
 
 // ============ 右侧栏 ============
 $right-sidebar-width = 204px
@@ -352,39 +384,37 @@ $right-sidebar-width = 204px
       flex: 1
       min-width: 0
     .music-playlist-toggle
-      position: relative
-      display: flex
+      display: inline-flex
       align-items: center
       justify-content: center
-      width: 26px
-      height: 26px
+      gap: 6px
+      min-height: 36px
+      padding: 4px 8px
       margin-left: auto
       flex: 0 0 auto
+      box-sizing: border-box
       border: 1px solid rgba(0, 240, 255, 0.5)
-      border-radius: 0
-      background: rgba(0, 240, 255, 0.1)
+      border-radius: 4px
+      background: rgba(0, 240, 255, 0.08)
       color: $color-theme
+      font: inherit
+      font-size: 12px
+      line-height: 1.2
+      white-space: nowrap
       cursor: pointer
-      i
-        font-size: 12px
-      &:hover
-        background: rgba(0, 240, 255, 0.3)
-        box-shadow: 0 0 10px rgba(0, 240, 255, 0.5)
-      .music-playlist-count
-        position: absolute
-        top: -6px
-        right: -6px
-        min-width: 15px
-        height: 15px
-        padding: 0 3px
-        border-radius: 8px
-        background: $color-sub-theme
-        color: $color-white
-        font-family: $pixel-font
+      .music-playlist-chevron
         font-size: 9px
-        line-height: 15px
-        text-align: center
-        box-shadow: 0 0 6px rgba(255, 46, 151, 0.8)
+      &:hover
+        background: rgba(0, 240, 255, 0.16)
+      &:focus-visible
+        outline: 2px solid $color-theme
+        outline-offset: 2px
+      &[aria-expanded="true"]
+        border-color: $color-sub-theme
+        background: rgba(255, 46, 151, 0.12)
+        .music-playlist-chevron
+          color: $color-sub-theme
+          transform: rotate(180deg)
 
   .music-now-playing
     display: flex
@@ -492,9 +522,22 @@ $right-sidebar-width = 204px
     display: flex
     align-items: center
     margin-top: 12px
-    .music-volume-icon
+    .music-volume-toggle
+      flex: 0 0 32px
+      min-height: 32px
+      padding: 0
+      border: 0
+      border-radius: 4px
+      background: transparent
       color: $color-theme
-      margin-right: 8px
+      font-size: 15px
+      cursor: pointer
+      &:hover
+        background: rgba(0, 240, 255, 0.12)
+      &:focus-visible
+        outline: 2px solid $color-theme
+      &[aria-pressed="true"]
+        color: $color-sub-theme
     .music-volume-slider
       flex: 1
       min-width: 0
@@ -528,17 +571,13 @@ $right-sidebar-width = 204px
     .music-playlist-title
       display: flex
       align-items: center
-      justify-content: space-between
+      gap: 8px
       padding: 8px 10px
       border-bottom: 1px solid rgba(0, 240, 255, 0.3)
       font-family: $pixel-font
       font-size: 11px
       color: $color-theme
       letter-spacing: 1px
-      .music-playlist-total
-        font-family: $pixel-read
-        font-size: 13px
-        color: $color-sub-theme
     .music-track-list
       max-height: 168px
       overflow-y: auto

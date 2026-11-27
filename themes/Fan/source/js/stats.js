@@ -1,5 +1,5 @@
 /**
- * 页脚统计：网站已运行时间 + 近一周访问量
+ * 页脚统计：本地计时，异步读取全站计数。
  */
 (function () {
     var cfg = (window.GLOBAL_CONFIG && window.GLOBAL_CONFIG.stats) || {};
@@ -12,11 +12,11 @@
     function tickUptime() {
         var el = document.getElementById('site-uptime');
         if (!el || !sinceDate) return;
-        var start = new Date(sinceDate.replace(/-/g, '/') + ' 00:00:00');
+        var start = new Date(sinceDate + 'T00:00:00+08:00');
         var now = new Date();
         var diff = now.getTime() - start.getTime();
         if (isNaN(diff) || diff < 0) {
-            el.textContent = '--';
+            el.textContent = '—';
             return;
         }
         var days = Math.floor(diff / 86400000);
@@ -31,42 +31,73 @@
         setInterval(tickUptime, 1000);
     }
 
-    // 近一周访问量（localStorage 按天计数，只统计最近 7 天）
-    var KEY = 'blog_weekly_visits';
+    if (typeof cfg.endpoint !== 'string' || !cfg.endpoint.startsWith('https://')) return;
 
-    function toDayKey(d) {
-        var y = d.getFullYear();
-        var m = pad(d.getMonth() + 1);
-        var day = pad(d.getDate());
-        return y + '-' + m + '-' + day;
+    var cacheKey = 'blog_daily_stats:' + cfg.endpoint;
+    var counters = {
+        totalVisitors: document.getElementById('site-total-visitors'),
+        totalViews: document.getElementById('site-total-views'),
+        weekViews: document.getElementById('site-week-visits')
+    };
+    var shownSnapshot;
+
+    function currentDay() {
+        return Math.floor((Date.now() + 8 * 3600000) / 86400000);
     }
 
-    function weekVisits() {
+    function isSnapshot(stats, day) {
+        return stats && stats.day === day && Object.keys(counters).every(function (name) {
+            return Number.isSafeInteger(stats[name]) && stats[name] >= 0;
+        });
+    }
+
+    function readSnapshot(day) {
+        if (isSnapshot(shownSnapshot, day)) return shownSnapshot;
         try {
-            var raw = localStorage.getItem(KEY);
-            var data = raw ? JSON.parse(raw) : {};
-            var now = new Date();
-            var dayKey = toDayKey(now);
-            var cutoff = now.getTime() - 7 * 86400000;
-            var kept = {};
-            var total = 0;
-            Object.keys(data).forEach(function (key) {
-                var t = new Date(key.replace(/-/g, '/') + ' 00:00:00').getTime();
-                if (!isNaN(t) && t >= cutoff) {
-                    kept[key] = data[key];
-                    total += data[key];
-                }
-            });
-            kept[dayKey] = (kept[dayKey] || 0) + 1;
-            total += 1;
-            localStorage.setItem(KEY, JSON.stringify(kept));
-            var el = document.getElementById('site-week-visits');
-            if (el) el.textContent = total;
+            var cached = JSON.parse(sessionStorage.getItem(cacheKey));
+            if (isSnapshot(cached, day)) return cached;
         } catch (e) {
-            var el2 = document.getElementById('site-week-visits');
-            if (el2) el2.textContent = '0';
+            // Some browsers disable session storage.
         }
     }
 
-    weekVisits();
+    function showSnapshot(stats) {
+        shownSnapshot = stats;
+        Object.keys(counters).forEach(function (name) {
+            if (counters[name]) counters[name].textContent = stats ? stats[name].toLocaleString() : '—';
+        });
+    }
+
+    function refreshStats() {
+        showSnapshot(readSnapshot(currentDay()));
+
+        // Keep the daily display stable, but let the server detect changes of IP.
+        fetch(cfg.endpoint, {
+            method: 'POST',
+            credentials: 'omit',
+            signal: AbortSignal.timeout(5000)
+        }).then(function (response) {
+            if (!response.ok) throw new Error('Visit statistics unavailable');
+            return response.json();
+        }).then(function (stats) {
+            var day = currentDay();
+            if (!isSnapshot(stats, day)) return;
+            var cached = readSnapshot(day);
+            var snapshot = cached || stats;
+            if (snapshot !== shownSnapshot) showSnapshot(snapshot);
+            if (cached) return;
+            try {
+                sessionStorage.setItem(cacheKey, JSON.stringify(snapshot));
+            } catch (e) {
+                // The current page can still display the result.
+            }
+        }).catch(function () {
+            // Keep the available counts without interrupting the page.
+        });
+    }
+
+    refreshStats();
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted) refreshStats();
+    });
 })();

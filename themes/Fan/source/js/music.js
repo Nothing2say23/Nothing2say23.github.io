@@ -46,11 +46,10 @@
         cur: root.querySelector('.music-time-cur'),
         total: root.querySelector('.music-time-total'),
         volume: root.querySelector('.music-volume-slider'),
+        muteBtn: root.querySelector('.music-volume-toggle'),
         playlistToggle: root.querySelector('.music-playlist-toggle'),
         playlist: root.querySelector('.music-playlist'),
-        list: root.querySelector('.music-track-list'),
-        listCount: root.querySelector('.music-playlist-count'),
-        listTotal: root.querySelector('.music-playlist-total')
+        list: root.querySelector('.music-track-list')
     };
 
     function fmtTime(s) {
@@ -108,6 +107,7 @@
                 time: audio.currentTime || 0,
                 playing: playing,
                 volume: audio.volume,
+                muted: audio.muted,
                 loopMode: loopMode
             }));
         } catch (e) {}
@@ -121,8 +121,8 @@
         if (s) {
             if (typeof s.index === 'number' && s.index >= 0 && s.index < playlist.length) current = s.index;
             if (typeof s.volume === 'number' && s.volume >= 0 && s.volume <= 1) audio.volume = s.volume;
+            audio.muted = s.muted === true;
             if (typeof s.loopMode === 'number' && s.loopMode >= 0 && s.loopMode < LOOP_MODES.length) loopMode = s.loopMode;
-            if (el.volume) el.volume.value = audio.volume;
         }
         return s;
     }
@@ -191,7 +191,9 @@
     }
     if (el.playlistToggle && el.playlist) {
         el.playlistToggle.addEventListener('click', function () {
-            el.playlist.classList.toggle('open');
+            var isOpen = el.playlist.classList.toggle('open');
+            el.playlistToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) el.playlist.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         });
     }
     if (el.list) {
@@ -247,10 +249,26 @@
         audio.currentTime = ratio * audio.duration;
     });
 
+    function updateVolumeUI() {
+        if (el.volume) el.volume.value = audio.volume;
+        if (el.muteBtn) {
+            el.muteBtn.setAttribute('aria-pressed', String(audio.muted));
+            el.muteBtn.querySelector('i').className = audio.muted ? 'fas fa-volume-off' : 'fas fa-volume-up';
+        }
+    }
+
     if (el.volume) {
-        el.volume.value = audio.volume;
         el.volume.addEventListener('input', function () {
             audio.volume = parseFloat(el.volume.value);
+            audio.muted = false;
+            updateVolumeUI();
+            saveState();
+        });
+    }
+    if (el.muteBtn) {
+        el.muteBtn.addEventListener('click', function () {
+            audio.muted = !audio.muted;
+            updateVolumeUI();
             saveState();
         });
     }
@@ -261,8 +279,7 @@
     // 初始化
     saved = restoreState();
     updateLoopUI();
-    if (el.listCount) el.listCount.textContent = playlist.length;
-    if (el.listTotal) el.listTotal.textContent = playlist.length;
+    updateVolumeUI();
     load(current);
     if (cfg.autoplay && !saved) {
         var p = audio.play();
