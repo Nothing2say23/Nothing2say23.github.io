@@ -1,0 +1,72 @@
+#right-side-button.button-hover
+    i.fas.fa-compact-disc(aria-hidden="true")
+#right-sidebar
+    .right-sidebar-inner
+        .archive-widget
+            .archive-widget-title
+                i.fas.fa-archive(aria-hidden="true")
+                span= _p('sidebar.archive')
+            -
+                var _toDate = function (x) {
+                    if (!x) return null;
+                    if (typeof x.toDate === 'function') return x.toDate();
+                    return new Date(x);
+                }
+                var _posts = site.posts.data.slice().sort(function (a, b) {
+                    var ta = a.date ? a.date.valueOf() : 0;
+                    var tb = b.date ? b.date.valueOf() : 0;
+                    return tb - ta;
+                })
+                var _groups = []
+                var _groupMap = {}
+                _posts.forEach(function (p) {
+                    var d = _toDate(p.date);
+                    if (!d || isNaN(d.getTime())) return;
+                    var key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+                    var label = d.getFullYear() + '年' + String(d.getMonth() + 1).padStart(2, '0') + '月';
+                    if (!_groupMap[key]) {
+                        _groupMap[key] = { key: key, label: label, posts: [] };
+                        _groups.push(_groupMap[key]);
+                    }
+                    _groupMap[key].posts.push(p);
+                })
+            if _groups.length > 0
+                .archive-list
+                    each group in _groups
+                        .archive-group
+                            .archive-group-header
+                                i.fas.fa-chevron-down.archive-group-icon(aria-hidden="true")
+                                span.archive-group-label= group.label
+                                span.archive-group-count= group.posts.length
+                            .archive-group-body
+                                each post in group.posts
+                                    a.archive-post-link(href=url_for(post.path))
+                                        span.archive-post-title= post.title
+                                        span.archive-post-date= post.date.format('MM-DD')
+        .right-sidebar-spacer
+        include music-player.pug
+script.
+    // 窄屏下右侧栏开关（宽屏由 CSS 常驻显示）+ 归档下拉
+    (function () {
+        var btn = document.getElementById('right-side-button');
+        var bar = document.getElementById('right-sidebar');
+        if (btn && bar) {
+            btn.addEventListener('click', function () {
+                bar.classList.toggle('open');
+            });
+            document.addEventListener('click', function (e) {
+                if (window.innerWidth < 1200 && bar.classList.contains('open')) {
+                    if (!bar.contains(e.target) && !btn.contains(e.target)) {
+                        bar.classList.remove('open');
+                    }
+                }
+            });
+        }
+        var headers = document.querySelectorAll('.archive-group-header');
+        for (var i = 0; i < headers.length; i++) {
+            headers[i].addEventListener('click', function () {
+                var group = this.parentNode;
+                if (group) group.classList.toggle('open');
+            });
+        }
+    })();

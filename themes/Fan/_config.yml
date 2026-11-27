@@ -35,6 +35,9 @@ footer:
   since:
     enable: true
     year: 2023
+    date: "2023-08-03"   # 网站上线日期（用于计算页脚"已运行时间"）
+  stats:
+    enable: true       # 页脚显示 总访问量 / 近一周访问量
   beian:
     enable: false
     icp: ''
@@ -66,6 +69,63 @@ busuanzi:
   page_pv_header: <i class="fas fa-file-o"></i>
   page_pv_footer:
 
+# 音乐播放器（音频文件放在 source/music/ 下，播放器位于右侧栏）
+music:
+  enable: true
+  volume: 0.6         # 默认音量 0~1
+  autoplay: false     # 是否自动播放（浏览器通常禁止，建议 false）
+  artist: The Weeknd
+  album: Dawn FM
+  playlist:
+    - title: "Dawn FM"
+      artist: "The Weeknd"
+      src: /music/dawn-fm.mp3
+    - title: "Gasoline"
+      artist: "The Weeknd"
+      src: /music/gasoline.mp3
+    - title: "How Do I Make You Love Me?"
+      artist: "The Weeknd"
+      src: /music/how-do-i-make-you-love-me.mp3
+    - title: "Take My Breath"
+      artist: "The Weeknd"
+      src: /music/take-my-breath.mp3
+    - title: "Sacrifice"
+      artist: "The Weeknd"
+      src: /music/sacrifice.mp3
+    - title: "A Tale by Quincy"
+      artist: "The Weeknd"
+      src: /music/a-tale-by-quincy.mp3
+    - title: "Out of Time"
+      artist: "The Weeknd"
+      src: /music/out-of-time.mp3
+    - title: "Here We Go… Again"
+      artist: "The Weeknd"
+      src: /music/here-we-go-again.mp3
+    - title: "Best Friends"
+      artist: "The Weeknd"
+      src: /music/best-friends.mp3
+    - title: "Is There Someone Else?"
+      artist: "The Weeknd"
+      src: /music/is-there-someone-else.mp3
+    - title: "Starry Eyes"
+      artist: "The Weeknd"
+      src: /music/starry-eyes.mp3
+    - title: "Every Angel Is Terrifying"
+      artist: "The Weeknd"
+      src: /music/every-angel-is-terrifying.mp3
+    - title: "Don't Break My Heart"
+      artist: "The Weeknd"
+      src: /music/dont-break-my-heart.mp3
+    - title: "I Heard You're Married"
+      artist: "The Weeknd"
+      src: /music/i-heard-youre-married.mp3
+    - title: "Less Than Zero"
+      artist: "The Weeknd"
+      src: /music/less-than-zero.mp3
+    - title: "Phantom Regret by Jim"
+      artist: "The Weeknd"
+      src: /music/phantom-regret-by-jim.mp3
+
 # stylesheets loaded in the <head>
 stylesheets:
   - /css/fan.css
@@ -83,6 +143,8 @@ scripts:
   - /js/scroll.js
   - /js/sidebar.js
   - /js/copy.js
+  - /js/music.js
+  - /js/stats.js
 
 # post 配置
 post_meta:

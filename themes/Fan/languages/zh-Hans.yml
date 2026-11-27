@@ -25,6 +25,7 @@ sidebar:
   toc: 文章目录
   catalog: 目录
   have_read: 您已阅读了
+  archive: 文章归档
 
 post:
   created: 创建于
@@ -54,6 +55,8 @@ page:
 footer:
   powered: "由 %s 强力驱动"
   theme: 主题
+  uptime: 网站已运行
+  week_visits: 近一周访问量
 
 counter:
   tag_cloud:
@@ -84,3 +87,16 @@ reward:
   bitcoin: 比特币
 
 gitmentbutton: 显示 Gitment 评论
+
+music:
+  title: 音乐
+  playlist: 播放列表
+  volume: 音量
+  prev: 上一首
+  next: 下一首
+  play: 播放
+  pause: 暂停
+  order: 顺序播放
+  loop_all: 列表循环
+  loop_one: 单曲循环
+  shuffle: 随机播放

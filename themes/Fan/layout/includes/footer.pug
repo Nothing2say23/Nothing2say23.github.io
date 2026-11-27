@@ -4,6 +4,16 @@
     .right-content
         if theme.busuanzi.enable
             include ./count/busuanzi.pug
+        if theme.footer.stats.enable
+            .footer-stats
+                span.site-uptime
+                    i.fas.fa-hourglass-half.article-icon(aria-hidden="true")
+                    span= _p('footer.uptime') + ': '
+                    span#site-uptime --
+                span.footer-separator |
+                span.site-week
+                    span= _p('footer.week_visits') + ': '
+                    span#site-week-visits 0
         if theme.footer.since.enable
             - var now = new Date()
             - var nowYear = now.getFullYear()

@@ -17,6 +17,7 @@
             if (open) {
                 $('#sidebar').velocity('stop').velocity({left: '-300px'}, 800, 'spring');
                 $('#main-container').velocity('stop').velocity({marginLeft: '0px'}, 800, 'spring');
+                $('#page-layout > header').velocity('stop').velocity({marginLeft: '0px'}, 800, 'spring');
             }
         } else {
             document.documentElement.style.fontSize = '12px';
@@ -29,6 +30,7 @@
             if (open) {
                 $('#sidebar').velocity('stop').velocity({left: '0px'}, 800, 'spring');
                 $('#main-container').velocity('stop').velocity({marginLeft: '300px'}, 800, 'spring');
+                $('#page-layout > header').velocity('stop').velocity({marginLeft: '300px'}, 800, 'spring');
             }
         }
     };

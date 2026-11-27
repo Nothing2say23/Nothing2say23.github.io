@@ -57,6 +57,18 @@
     }
   }
 
+  var music = JSON.stringify(theme.music || {});
+  var _sinceRaw = theme.footer.since.date;
+  var sinceDate;
+  if (_sinceRaw instanceof Date) {
+    sinceDate = _sinceRaw.getFullYear() + '-' + String(_sinceRaw.getMonth() + 1).padStart(2, '0') + '-' + String(_sinceRaw.getDate()).padStart(2, '0');
+  } else if (_sinceRaw) {
+    sinceDate = String(_sinceRaw).slice(0, 10);
+  } else {
+    sinceDate = String(theme.footer.since.year) + '-01-01';
+  }
+  var footerStats = JSON.stringify(theme.footer.stats || {});
+
 script.
   window.GLOBAL_CONFIG = {
     root: '!{config.root}',
@@ -70,4 +82,7 @@ script.
     gitment: !{gitment},
     valine: !{valine},
     twikoo: !{twikoo},
+    music: !{music},
+    sinceDate: '!{sinceDate}',
+    stats: !{footerStats}
   }

@@ -1,0 +1,734 @@
+// ============ 赛博朋克皮肤 ============
+
+// 全局字体与背景
+html, body
+  font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', system-ui, -apple-system, sans-serif
+
+body
+  background: $bg-deep
+
+#page-layout
+  display: grid
+  grid-template-rows: auto minmax(0, 1fr) auto
+  grid-template-columns: minmax(0, 1fr)
+  height: 100%
+
+#page-content
+  position: relative
+  overflow: hidden
+  background-image: linear-gradient(rgba(0, 240, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.07) 1px, transparent 1px)
+  background-size: 32px 32px
+
+#main-container
+  position: relative
+
+#content-outer
+  height: 100%
+
+#return-top
+  position: absolute
+  bottom: 32px
+
+// 扫描线覆盖层 + 缓慢移动扫描亮线
+body::before
+  content: ''
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  z-index: 9990
+  pointer-events: none
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 240, 255, 0.06) 46%, rgba(0, 240, 255, 0.12) 50%, rgba(0, 240, 255, 0.06) 54%, transparent 100%), repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px)
+  background-size: 100% 220px, auto
+  background-repeat: no-repeat, repeat
+  background-position: 0 -220px, 0 0
+  opacity: 0.12
+  animation: scanline-move 9s linear infinite
+
+// 暗角
+body::after
+  content: ''
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  z-index: 9990
+  pointer-events: none
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5) 100%)
+
+// 文字选中
+::selection
+  background: $color-sub-theme
+  color: $bg-deep
+
+// 滚动条
+::-webkit-scrollbar
+  width: 10px
+  height: 10px
+::-webkit-scrollbar-track
+  background: $bg-deep
+::-webkit-scrollbar-thumb
+  background: rgba(0, 240, 255, 0.35)
+  border: 2px solid $bg-deep
+  &:hover
+    background: $color-theme
+
+// 背景渐变（覆盖原星空底色）
+#universe
+  background: radial-gradient(900px at 15% -10%, rgba(0, 240, 255, 0.16) 0%, transparent 60%), radial-gradient(1200px at 85% 110%, rgba(123, 47, 247, 0.3) 0%, transparent 62%), radial-gradient(700px at 60% 30%, rgba(255, 46, 151, 0.12) 0%, transparent 55%), radial-gradient(1000px at 40% 130%, rgba(255, 123, 0, 0.24) 0%, transparent 62%), radial-gradient(600px at 95% 10%, rgba(255, 123, 0, 0.1) 0%, transparent 55%), $bg-deep !important
+
+// ============ 顶部导航 ============
+#menu-outer
+  position: relative
+  border-bottom: 1px solid rgba(0, 240, 255, 0.4) !important
+  background: rgba(5, 6, 10, 0.6)
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35), 0 0 30px rgba(123, 47, 247, 0.25)
+  &::after
+    content: ''
+    position: absolute
+    left: 0
+    right: 0
+    bottom: 0
+    height: 3px
+    background: repeating-linear-gradient(45deg, $color-warn-yellow 0, $color-warn-yellow 8px, $bg-deep 8px, $bg-deep 16px)
+    opacity: 0.85
+    pointer-events: none
+
+#menu-inner .menu-item
+  font-family: $pixel-read
+  font-size: 20px
+  letter-spacing: 1px
+  text-transform: uppercase
+  transition: all 0.2s
+  &:hover
+    color: $color-theme !important
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.9), 0 0 20px rgba(0, 240, 255, 0.5)
+
+.title-name
+  font-family: $pixel-read
+  font-size: 22px
+  letter-spacing: 1px
+  color: $color-theme !important
+
+#now-time
+  font-family: $pixel-read
+  font-size: 18px
+  color: $color-theme
+
+@media screen and (max-width: 899px)
+  #menu-outer .right-info
+    display: flex
+    align-items: center
+    gap: clamp(6px, 2vw, 16px)
+    line-height: 1
+    white-space: nowrap
+    .title-name
+      margin-left: 0
+      font-size: clamp(16px, 5vw, 22px)
+    #now-time
+      margin-left: 0
+      font-size: clamp(14px, 4vw, 18px)
+
+// ============ 卡片像素化 + 正文可读性 ============
+#recent-posts .recent-post-item,
+#post,
+.post-copyright,
+#page .about,
+#page .tag-cloud,
+#page .category-lists
+  position: relative
+  border-radius: 0
+  border: 1px solid rgba(0, 240, 255, 0.5)
+  background: rgba(5, 6, 10, 0.72) !important
+  box-shadow: 0 0 0 2px $bg-deep, 0 0 0 3px rgba(0, 240, 255, 0.3), 0 0 18px rgba(0, 240, 255, 0.25), 0 0 40px rgba(123, 47, 247, 0.18)
+  &::before, &::after
+    content: ''
+    position: absolute
+    pointer-events: none
+    z-index: 1
+  &::before
+    inset: -1px
+    background-image: linear-gradient($color-theme, $color-theme), linear-gradient($color-theme, $color-theme), linear-gradient($color-theme, $color-theme), linear-gradient($color-theme, $color-theme), linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-sub-theme, $color-sub-theme)
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%
+    background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px
+    background-repeat: no-repeat
+  &::after
+    inset: 4px
+    background-image: linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-sub-theme, $color-sub-theme), linear-gradient($color-theme, $color-theme), linear-gradient($color-theme, $color-theme), linear-gradient($color-theme, $color-theme), linear-gradient($color-theme, $color-theme)
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%
+    background-size: 8px 2px, 2px 8px, 8px 2px, 2px 8px, 8px 2px, 2px 8px, 8px 2px, 2px 8px
+    background-repeat: no-repeat
+    opacity: 0.8
+
+// 标题像素字体（RGB 色散 / 故障效果）
+.post-title,
+#post .post-header .title,
+#page .tag-cloud-title,
+#page .category-title,
+.article-sort-item.title,
+.article-sort-item.year,
+.tag-cloud-amount,
+.category-amount
+  font-family: $pixel-read
+  color: $color-theme !important
+  text-shadow: 2px 0 0 rgba(255, 46, 151, 0.75), -2px 0 0 rgba(0, 240, 255, 0.75), 0 0 8px rgba(0, 240, 255, 0.8), 0 0 20px rgba(0, 240, 255, 0.4)
+  transition: text-shadow 0.2s ease
+  &:hover
+    text-shadow: 3px 0 0 rgba(255, 46, 151, 0.9), -3px 0 0 rgba(0, 240, 255, 0.9), 0 0 12px rgba(0, 240, 255, 0.9), 0 0 26px rgba(255, 46, 151, 0.5)
+    animation: glitch-shake 0.3s steps(2, end) infinite
+
+// 正文可读性
+#post .main-content,
+.recent-post-item .main-content,
+#page .about,
+#page .category-lists,
+#page .tag-cloud
+  font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif
+  font-size: 16px
+  line-height: 1.9
+  color: #dce8ff
+
+// 正文标题（品红霓虹）
+#post .main-content h1,
+#post .main-content h2,
+#post .main-content h3,
+#post .main-content h4,
+#post .main-content h5,
+#post .main-content h6,
+#page .about h1,
+#page .about h2,
+#page .about h3
+  font-family: $pixel-read
+  color: $color-warn-yellow !important
+  text-shadow: 0 0 3px rgba(255, 214, 10, 0.4)
+
+// ============ 左侧抽屉皮肤 ============
+#sidebar
+  position: absolute
+  top: 0
+  background: rgba(5, 6, 10, 0.92)
+  border-right: 1px solid rgba(0, 240, 255, 0.4)
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.6)
+
+// ============ 页脚 ============
+#footer
+  position: relative
+  border-top: 1px solid rgba(0, 240, 255, 0.4) !important
+  background: rgba(5, 6, 10, 0.7)
+  font-family: $pixel-read
+  font-size: 15px
+  &::before
+    content: ''
+    position: absolute
+    top: 0
+    left: 0
+    right: 0
+    height: 3px
+    background: repeating-linear-gradient(45deg, $color-warn-yellow 0, $color-warn-yellow 8px, $bg-deep 8px, $bg-deep 16px)
+    opacity: 0.6
+    pointer-events: none
+  &::after
+    content: ''
+    display: block
+    height: 6px
+    margin-top: 4px
+    background-image: linear-gradient(90deg, $color-theme 0, $color-theme 4px, transparent 4px, transparent 10px)
+    background-size: 10px 100%
+    background-repeat: repeat-x
+    opacity: 0.4
+
+#footer .right-content
+  flex-wrap: wrap
+  align-items: center
+
+#footer .footer-stats
+  margin-right: 16px
+  .site-uptime
+    margin-right: 8px
+    #site-uptime
+      color: $color-theme
+  .footer-separator
+    margin: 0 8px
+    color: $color-sub-theme
+  .site-week
+    #site-week-visits
+      color: $color-theme
+
+@media screen and (max-width: 899px)
+  #footer
+    height: auto
+    min-height: .40rem
+    line-height: 1.4
+    padding-block: 6px
+
+// ============ 右侧栏 ============
+$right-sidebar-width = 204px
+
+#right-sidebar
+  position: absolute
+  top: 0
+  bottom: 0
+  right: -($right-sidebar-width)
+  width: $right-sidebar-width
+  box-sizing: border-box
+  z-index: 10
+  overflow-y: auto
+  scrollbar-width: none
+  background: rgba(5, 6, 10, 0.92)
+  border-left: 1px solid rgba(0, 240, 255, 0.4)
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.6)
+  transition: right 0.4s ease
+  &::-webkit-scrollbar
+    display: none
+  &.open
+    right: 0
+
+.right-sidebar-inner
+  display: flex
+  flex-direction: column
+  height: 100%
+  padding: 12px
+  box-sizing: border-box
+
+.right-sidebar-spacer
+  flex: 1 1 auto
+  min-height: 24px
+
+#right-side-button
+  position: absolute
+  top: 50%
+  right: 0
+  transform: translateY(-50%)
+  width: 34px
+  height: 76px
+  z-index: 11
+  display: flex
+  align-items: center
+  justify-content: center
+  color: $color-theme
+  background: rgba(0, 240, 255, 0.12)
+  border: 1px solid rgba(0, 240, 255, 0.5)
+  border-right: none
+  border-radius: 6px 0 0 6px
+  cursor: pointer
+  &:hover
+    background: rgba(0, 240, 255, 0.3)
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.5)
+
+@media screen and (min-width: 1200px)
+  #right-sidebar
+    right: 0
+  #main-container
+    margin-right: $right-sidebar-width
+  #right-side-button
+    display: none
+  #content-outer #content-inner
+    max-width: 900px
+    width: auto
+    padding: 0 20px
+    box-sizing: border-box
+
+// ============ 音乐播放器 ============
+.music-player
+  margin-top: auto
+  padding-top: 16px
+
+  .music-player-header
+    display: flex
+    align-items: center
+    margin-bottom: 12px
+    padding-bottom: 8px
+    border-bottom: 1px solid rgba(0, 240, 255, 0.3)
+    .fa-music
+      color: $color-sub-theme
+      margin-right: 8px
+    .music-player-title
+      font-family: $pixel-font
+      font-size: 12px
+      color: $color-theme
+      letter-spacing: 1px
+      flex: 1
+      min-width: 0
+    .music-playlist-toggle
+      position: relative
+      display: flex
+      align-items: center
+      justify-content: center
+      width: 26px
+      height: 26px
+      margin-left: auto
+      flex: 0 0 auto
+      border: 1px solid rgba(0, 240, 255, 0.5)
+      border-radius: 0
+      background: rgba(0, 240, 255, 0.1)
+      color: $color-theme
+      cursor: pointer
+      i
+        font-size: 12px
+      &:hover
+        background: rgba(0, 240, 255, 0.3)
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.5)
+      .music-playlist-count
+        position: absolute
+        top: -6px
+        right: -6px
+        min-width: 15px
+        height: 15px
+        padding: 0 3px
+        border-radius: 8px
+        background: $color-sub-theme
+        color: $color-white
+        font-family: $pixel-font
+        font-size: 9px
+        line-height: 15px
+        text-align: center
+        box-shadow: 0 0 6px rgba(255, 46, 151, 0.8)
+
+  .music-now-playing
+    display: flex
+    align-items: center
+    margin-bottom: 12px
+    .music-disc
+      width: 44px
+      height: 44px
+      flex: 0 0 44px
+      display: flex
+      align-items: center
+      justify-content: center
+      border-radius: 50%
+      background: rgba(255, 46, 151, 0.12)
+      border: 2px solid $color-sub-theme
+      box-shadow: 0 0 10px rgba(255, 46, 151, 0.5)
+      .fa-compact-disc
+        font-size: 22px
+        color: $color-sub-theme
+      &.playing
+        animation: disc-spin 4s linear infinite
+    .music-info
+      margin-left: 10px
+      min-width: 0
+      overflow: hidden
+      .music-track-title
+        font-family: $pixel-read
+        font-size: 17px
+        color: $color-white
+        white-space: nowrap
+        overflow: hidden
+        text-overflow: ellipsis
+      .music-track-artist
+        font-family: $pixel-read
+        font-size: 13px
+        color: $color-theme
+        margin-top: 3px
+
+  .music-controls
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 8px
+    margin-bottom: 12px
+    button
+      width: 36px
+      height: 36px
+      border: 1px solid rgba(0, 240, 255, 0.5)
+      border-radius: 0
+      background: rgba(0, 240, 255, 0.1)
+      color: $color-theme
+      cursor: pointer
+      display: flex
+      align-items: center
+      justify-content: center
+      &:hover
+        background: rgba(0, 240, 255, 0.3)
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.5)
+      i
+        font-size: 13px
+    .music-play
+      width: 40px
+      height: 40px
+      border-color: $color-sub-theme
+      background: rgba(255, 46, 151, 0.15)
+      color: $color-sub-theme
+      i
+        font-size: 15px
+    .music-loop
+      border-color: rgba(255, 46, 151, 0.5)
+      color: $color-sub-theme
+      &:hover
+        background: rgba(255, 46, 151, 0.2)
+        box-shadow: 0 0 10px rgba(255, 46, 151, 0.5)
+
+  .music-progress
+    margin-bottom: 4px
+    cursor: pointer
+    .music-progress-bar
+      position: relative
+      width: 100%
+      height: 6px
+      background: rgba(255, 255, 255, 0.12)
+      border: 1px solid rgba(0, 240, 255, 0.4)
+      box-sizing: border-box
+      .music-progress-fill
+        position: absolute
+        left: 0
+        top: 0
+        height: 100%
+        width: 0
+        background: linear-gradient(90deg, $color-theme, $color-sub-theme)
+        box-shadow: 0 0 8px rgba(0, 240, 255, 0.7)
+    .music-time
+      display: flex
+      justify-content: space-between
+      margin-top: 4px
+      font-family: $pixel-read
+      font-size: 13px
+      color: $color-font
+      .music-time-cur
+        color: $color-theme
+
+  .music-volume
+    display: flex
+    align-items: center
+    margin-top: 12px
+    .music-volume-icon
+      color: $color-theme
+      margin-right: 8px
+    .music-volume-slider
+      flex: 1
+      min-width: 0
+      -webkit-appearance: none
+      appearance: none
+      height: 4px
+      background: rgba(255, 255, 255, 0.15)
+      outline: none
+      cursor: pointer
+      &::-webkit-slider-thumb
+        -webkit-appearance: none
+        width: 12px
+        height: 12px
+        background: $color-sub-theme
+        border: 1px solid $color-white
+        cursor: pointer
+      &::-moz-range-thumb
+        width: 12px
+        height: 12px
+        background: $color-sub-theme
+        border: 1px solid $color-white
+        cursor: pointer
+
+  .music-playlist
+    display: none
+    margin-top: 12px
+    border: 1px solid rgba(0, 240, 255, 0.3)
+    background: rgba(5, 6, 10, 0.6)
+    &.open
+      display: block
+    .music-playlist-title
+      display: flex
+      align-items: center
+      justify-content: space-between
+      padding: 8px 10px
+      border-bottom: 1px solid rgba(0, 240, 255, 0.3)
+      font-family: $pixel-font
+      font-size: 11px
+      color: $color-theme
+      letter-spacing: 1px
+      .music-playlist-total
+        font-family: $pixel-read
+        font-size: 13px
+        color: $color-sub-theme
+    .music-track-list
+      max-height: 168px
+      overflow-y: auto
+      scrollbar-width: none
+      &::-webkit-scrollbar
+        display: none
+    .music-track-item
+      display: flex
+      align-items: center
+      padding: 7px 10px
+      cursor: pointer
+      border-left: 2px solid transparent
+      transition: all 0.2s
+      .music-track-index
+        font-family: $pixel-read
+        font-size: 13px
+        color: rgba(207, 227, 255, 0.5)
+        width: 20px
+        flex: 0 0 20px
+        margin-right: 6px
+      .music-track-info
+        min-width: 0
+        overflow: hidden
+        .music-track-title
+          font-family: $pixel-read
+          font-size: 15px
+          color: $color-font
+          white-space: nowrap
+          overflow: hidden
+          text-overflow: ellipsis
+        .music-track-artist
+          font-family: $pixel-read
+          font-size: 12px
+          color: rgba(207, 227, 255, 0.55)
+      &:hover
+        background: rgba(0, 240, 255, 0.1)
+        border-left-color: $color-theme
+        .music-track-title
+          color: $color-theme
+      &.active
+        background: rgba(255, 46, 151, 0.12)
+        border-left-color: $color-sub-theme
+        .music-track-title
+          color: $color-sub-theme
+        .music-track-index
+          color: $color-sub-theme
+
+@keyframes disc-spin
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+
+// ============ 文章归档（按月，可折叠） ============
+.archive-widget
+  margin-top: 8px
+  .archive-widget-title
+    display: flex
+    align-items: center
+    padding-bottom: 10px
+    border-bottom: 1px solid rgba(0, 240, 255, 0.3)
+    margin-bottom: 12px
+    .fa-archive
+      color: $color-theme
+      margin-right: 8px
+    span
+      font-family: $pixel-font
+      font-size: 12px
+      color: $color-theme
+      letter-spacing: 1px
+  .archive-list
+    display: flex
+    flex-direction: column
+    max-height: calc(100vh - 260px)
+    overflow-y: auto
+    scrollbar-width: none
+    &::-webkit-scrollbar
+      display: none
+    .archive-group
+      margin-bottom: 6px
+      border: 1px solid rgba(0, 240, 255, 0.25)
+      background: rgba(0, 240, 255, 0.05)
+      transition: all 0.2s
+      .archive-group-header
+        display: flex
+        align-items: center
+        padding: 10px 12px
+        cursor: pointer
+        .archive-group-icon
+          color: $color-sub-theme
+          font-size: 13px
+          margin-right: 8px
+          transition: transform 0.25s ease
+        .archive-group-label
+          font-family: $pixel-read
+          font-size: 16px
+          color: $color-font
+          flex: 1
+          min-width: 0
+          overflow: hidden
+          text-overflow: ellipsis
+          white-space: nowrap
+        .archive-group-count
+          font-family: $pixel-read
+          font-size: 13px
+          color: $color-sub-theme
+          margin-left: 8px
+        &:hover
+          background: rgba(0, 240, 255, 0.12)
+          .archive-group-label
+            color: $color-theme
+      .archive-group-body
+        display: none
+        border-top: 1px solid rgba(0, 240, 255, 0.2)
+        .archive-post-link
+          display: flex
+          align-items: center
+          justify-content: space-between
+          padding: 7px 12px
+          border-left: 2px solid transparent
+          transition: all 0.2s
+          .archive-post-title
+            font-family: $pixel-read
+            font-size: 15px
+            color: $color-font
+            min-width: 0
+            overflow: hidden
+            text-overflow: ellipsis
+            white-space: nowrap
+          .archive-post-date
+            font-family: $pixel-read
+            font-size: 13px
+            color: rgba(207, 227, 255, 0.6)
+            margin-left: 8px
+            flex: 0 0 auto
+          &:hover
+            background: rgba(0, 240, 255, 0.1)
+            border-left-color: $color-sub-theme
+            .archive-post-title
+              color: $color-theme
+      &.open
+        border-color: $color-theme
+        .archive-group-header
+          background: rgba(0, 240, 255, 0.12)
+        .archive-group-icon
+          transform: rotate(180deg)
+        .archive-group-body
+          display: block
+
+// ============ 赛博朋克动画 / 装饰 ============
+
+// 标题 glitch 抖动动画
+@keyframes glitch-shake
+  0%
+    transform: translate(0, 0)
+  25%
+    transform: translate(-1px, 1px)
+  50%
+    transform: translate(1px, -1px)
+  75%
+    transform: translate(-1px, -1px)
+  100%
+    transform: translate(0, 0)
+
+// 扫描亮线移动
+@keyframes scanline-move
+  0%
+    background-position: 0 -220px, 0 0
+  100%
+    background-position: 0 100%, 0 0
+
+// 链接 hover 霓虹
+a
+  transition: all 0.2s
+  &:hover
+    color: $color-theme
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.6)
+
+// 标题像素装饰符（■ 小方块）
+.post-title,
+#post .post-header .title,
+#page .tag-cloud-title,
+#page .category-title
+  background-image: linear-gradient($color-sub-theme, $color-sub-theme)
+  background-size: 8px 8px
+  background-repeat: no-repeat
+  background-position: 0 50%
+  padding-left: 16px
+
+// 移除文章标题下方 ufo.svg 装饰（与 ■ 像素方块二选一，保留像素方块）
+#post .post-header .title
+  &:after
+    display: none

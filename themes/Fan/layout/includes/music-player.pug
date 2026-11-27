@@ -1,0 +1,40 @@
+#music-player.music-player
+    .music-player-header
+        i.fas.fa-music(aria-hidden="true")
+        span.music-player-title= _p('music.title')
+        button.music-playlist-toggle.button-hover(type="button" title=_p('music.playlist'))
+            i.fas.fa-list-ul(aria-hidden="true")
+            span.music-playlist-count 0
+    .music-now-playing
+        .music-disc
+            i.fas.fa-compact-disc(aria-hidden="true")
+        .music-info
+            .music-track-title &nbsp;
+            .music-track-artist &nbsp;
+    .music-progress
+        .music-progress-bar
+            .music-progress-fill
+        .music-time
+            span.music-time-cur 0:00
+            span.music-time-sep /
+            span.music-time-total 0:00
+    .music-controls
+        button.music-prev.button-hover(type="button" title=_p('music.prev')): i.fas.fa-backward(aria-hidden="true")
+        button.music-play.button-hover(type="button" title=_p('music.play')): i.fas.fa-play(aria-hidden="true")
+        button.music-next.button-hover(type="button" title=_p('music.next')): i.fas.fa-forward(aria-hidden="true")
+        button.music-loop.button-hover(type="button" title=_p('music.order')): i.fas.fa-arrow-right(aria-hidden="true")
+    .music-volume
+        i.fas.fa-volume-up.music-volume-icon(aria-hidden="true")
+        input.music-volume-slider(type="range" min="0" max="1" step="0.01")
+    .music-playlist
+        .music-playlist-title
+            i.fas.fa-list-ul(aria-hidden="true")
+            span= _p('music.playlist')
+            span.music-playlist-total 0
+        .music-track-list
+            each track, idx in theme.music.playlist
+                .music-track-item(data-index=idx)
+                    span.music-track-index= String(idx + 1).padStart(2, '0')
+                    .music-track-info
+                        span.music-track-title= track.title
+                        span.music-track-artist= track.artist

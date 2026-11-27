@@ -33,19 +33,21 @@ html(lang=config.language)
         include ./config.pug
     body
         canvas(id="universe")
-        //#body
-        include sidebar.pug
-        #main-container
+        #page-layout
             header
                 include header.pug
-            #content-outer
-                #content-inner
-                    if body
-                        div!= body
-                    else
-                        block content
-            #return-top.button-hover
-                i.fas.fa-arrow-up(aria-hidden="true")
+            #page-content
+                include sidebar.pug
+                #main-container
+                    #content-outer
+                        #content-inner
+                            if body
+                                div!= body
+                            else
+                                block content
+                    #return-top.button-hover
+                        i.fas.fa-arrow-up(aria-hidden="true")
+                include right-sidebar.pug
             footer
                 include footer.pug
         if theme.scripts !== undefined && theme.scripts.length > 0

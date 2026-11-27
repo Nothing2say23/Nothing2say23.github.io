@@ -1,47 +1,62 @@
-$color-white = #fff
+$color-white = #f0f8ff
 
-// theme font color
-$color-font = #dee2e6
+// 字体颜色（浅蓝白，保证正文可读）
+$color-font = #cfe3ff
 
-// theme color
-$color-theme = #e67700
+// 主题色：霓虹青
+$color-theme = #00f0ff
 
-$color-sub-theme = #49b1f5
+// 副主题色：品红
+$color-sub-theme = #ff2e97
 
-$rgba-color = rgba(255, 255, 255, 0.1)
+// 强调色：霓虹紫
+$color-accent = #7b2ff7
 
-$box-shadow-color = rgba(0, 0, 0, 0.5)
+// 警示黄（警示条纹 / 高亮）
+$color-warn-yellow = #ffd60a
+
+// 银翼杀手暖色霓虹橙
+$color-orange = #ff7b00
+
+// 半透明底
+$rgba-color = rgba(0, 240, 255, 0.08)
+
+// 发光阴影
+$box-shadow-color = rgba(0, 240, 255, 0.45)
+
+// 像素字体
+$pixel-font = 'Press Start 2P', 'DotGothic16', 'Courier New', monospace
+$pixel-read = 'VT323', 'DotGothic16', 'Courier New', monospace
+
+// 深色底
+$bg-deep = #05060a
 
 // 动画延迟
-$transition-delay = all 0.5s
+$transition-delay = all 0.3s
 $transition-delay-2s = all 2s ease-in-out
 
 .bg-color0
-  background #495057
+  background #00f0ff
 .bg-color1
-  background #f03e3e
+  background #ff2e97
 .bg-color2
-  background #ae3ec9
+  background #7b2ff7
 .bg-color3
-  background #7048e8
+  background #00ff9f
 .bg-color4
-  background #4263eb
+  background #ffd60a
 .bg-color5
-  background #1098ad
+  background #ff7b00
 .bg-color6
-  background #0ca678
+  background #00c2ff
 .bg-color7
-  background #37b24d
+  background #f72585
 .bg-color8
-  background #f59f00
+  background #4cc9f0
 .bg-color9
-  background #f76707
+  background #b5179e
 .bg-color10
-  background #6f42c1
-
-//random-color($min, $max) {
-//  return floor(math(0, 'random') * ($max - $min + 1) + $min);
-//}
+  background #3a0ca3
 
 // 标题动画
 @keyframes rotate3ding {

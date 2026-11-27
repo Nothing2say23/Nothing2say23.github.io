@@ -16,12 +16,14 @@
     // let circleRadius;
     // let circleCenter;
     let first = true;
-    let giantColor = '180,184,240';
-    let starColor = '226,225,142';
-    let cometColor = '226,225,224';
+    let giantColor = '0,240,255';
+    let starColor = '255,46,151';
+    let cometColor = '123,47,247';
     const canva = document.getElementById('universe');
     let stars = [];
     let universe;
+    let pixelBlocks = [];
+    const pixelBlockCount = 10;
     windowResizeHandler();
     window.addEventListener('resize', windowResizeHandler, false);
 
@@ -46,6 +48,10 @@
             stars[i] = new Star();
             stars[i].reset();
         }
+        for (let i = 0; i < pixelBlockCount; i++) {
+            pixelBlocks[i] = new PixelBlock();
+            pixelBlocks[i].reset();
+        }
         draw();
     }
 
@@ -58,6 +64,10 @@
             star.fadeIn();
             star.fadeOut();
             star.draw();
+        }
+        let blocksLength = pixelBlocks.length;
+        for (let i = 0; i < blocksLength; i++) {
+            pixelBlocks[i].draw();
         }
         window.requestAnimationFrame(draw);
     }
@@ -97,10 +107,10 @@
             universe.beginPath();
             if (this.giant) {
                 universe.fillStyle = 'rgba(' + giantColor + ',' + this.opacity + ')';
-                universe.arc(this.x, this.y, 2, 0, 2 * Math.PI, false);
+                universe.fillRect(this.x, this.y, 4, 4);
             } else if (this.comet) {
                 universe.fillStyle = 'rgba(' + cometColor + ',' + this.opacity + ')';
-                universe.arc(this.x, this.y, 1.5, 0, 2 * Math.PI, false);
+                universe.fillRect(this.x, this.y, 3, 3);
                 // comet tail
                 for (let i = 0; i < 30; i++) {
                     universe.fillStyle = 'rgba(' + cometColor + ',' + (this.opacity - (this.opacity / 20) * i) + ')';
@@ -129,6 +139,36 @@
                 first = false;
             }, 50);
         })();
+    }
+
+    function PixelBlock() {
+        this.reset = function () {
+            this.x = getRandInterval(0, width - 12);
+            this.y = getRandInterval(0, height - 12);
+            this.size = Math.floor(getRandInterval(2, 6));
+            const palette = [giantColor, starColor, cometColor];
+            this.color = palette[Math.floor(Math.random() * palette.length)];
+            this.opacity = 0;
+            this.target = getRandInterval(0.25, 0.7);
+            this.blinkSpeed = getRandInterval(0.005, 0.02);
+            this.fadingIn = true;
+        };
+        this.draw = function () {
+            if (this.fadingIn) {
+                this.opacity += this.blinkSpeed;
+                if (this.opacity >= this.target) {
+                    this.fadingIn = false;
+                }
+            } else {
+                this.opacity -= this.blinkSpeed;
+                if (this.opacity <= 0) {
+                    this.opacity = 0;
+                    this.reset();
+                }
+            }
+            universe.fillStyle = 'rgba(' + this.color + ',' + this.opacity + ')';
+            universe.fillRect(this.x, this.y, this.size, this.size);
+        };
     }
 
     function getProbability(percents) {
