@@ -288,6 +288,8 @@ body::after
   gap: 2px 8px
   > span
     white-space: nowrap
+  .footer-stat-icon
+    margin-inline-end: 5px
   .footer-stat-value
     color: $color-theme
 
@@ -486,6 +488,14 @@ $right-sidebar-width = 204px
     .music-loop
       border-color: rgba(255, 46, 151, 0.5)
       color: $color-sub-theme
+      gap: 3px
+      .music-loop-one
+        display: none
+        font-size: 11px
+        font-weight: 700
+        line-height: 1
+      &.single-track .music-loop-one
+        display: inline
       &:hover
         background: rgba(255, 46, 151, 0.2)
         box-shadow: 0 0 10px rgba(255, 46, 151, 0.5)

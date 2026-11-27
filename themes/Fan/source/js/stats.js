@@ -31,9 +31,7 @@
         setInterval(tickUptime, 1000);
     }
 
-    if (typeof cfg.endpoint !== 'string' || !cfg.endpoint.startsWith('https://')) return;
-
-    var cacheKey = 'blog_daily_stats:' + cfg.endpoint;
+    var maxDisplayCount = 100000;
     var counters = {
         totalVisitors: document.getElementById('site-total-visitors'),
         totalViews: document.getElementById('site-total-views'),
@@ -64,9 +62,30 @@
     function showSnapshot(stats) {
         shownSnapshot = stats;
         Object.keys(counters).forEach(function (name) {
-            if (counters[name]) counters[name].textContent = stats ? stats[name].toLocaleString() : '—';
+            if (counters[name]) {
+                counters[name].textContent = stats ? Math.min(stats[name], maxDisplayCount).toLocaleString() : '—';
+            }
         });
     }
+
+    if (['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)) {
+        var previewMode = new URLSearchParams(window.location.search).get('stats-preview');
+        try {
+            if (previewMode === null) previewMode = sessionStorage.getItem('blog_stats_preview');
+            else sessionStorage.setItem('blog_stats_preview', previewMode);
+        } catch (e) {
+            // The explicit URL parameter still works without session storage.
+        }
+        if (previewMode === '1' || previewMode === 'max') {
+            showSnapshot(previewMode === 'max'
+                ? { totalVisitors: 100000, totalViews: 120000, weekViews: 110000 }
+                : { totalVisitors: 98765, totalViews: 99999, weekViews: 87654 });
+            return;
+        }
+    }
+
+    if (typeof cfg.endpoint !== 'string' || !cfg.endpoint.startsWith('https://')) return;
+    var cacheKey = 'blog_daily_stats:' + cfg.endpoint;
 
     function refreshStats() {
         showSnapshot(readSnapshot(currentDay()));

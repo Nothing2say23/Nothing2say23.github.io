@@ -5,12 +5,15 @@
         if theme.footer.stats.enable
             .footer-stats
                 span
-                    span= _p('footer.total_visitors') + ': '
+                    i.fas.fa-user.footer-stat-icon(aria-hidden="true" title=_p('footer.total_visitors'))
+                    span.sr-only= _p('footer.total_visitors') + ': '
                     span#site-total-visitors.footer-stat-value —
                 span
-                    span= _p('footer.total_views') + ': '
+                    i.fas.fa-glasses.footer-stat-icon(aria-hidden="true" title=_p('footer.total_views'))
+                    span.sr-only= _p('footer.total_views') + ': '
                     span#site-total-views.footer-stat-value —
                 span
+                    i.fas.fa-hourglass-half.footer-stat-icon(aria-hidden="true")
                     span= _p('footer.uptime') + ': '
                     span#site-uptime.footer-stat-value —
                 span

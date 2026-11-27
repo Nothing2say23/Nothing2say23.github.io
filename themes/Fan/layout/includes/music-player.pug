@@ -23,7 +23,9 @@
         button.music-prev.button-hover(type="button" title=_p('music.prev')): i.fas.fa-backward(aria-hidden="true")
         button.music-play.button-hover(type="button" title=_p('music.play')): i.fas.fa-play(aria-hidden="true")
         button.music-next.button-hover(type="button" title=_p('music.next')): i.fas.fa-forward(aria-hidden="true")
-        button.music-loop.button-hover(type="button" title=_p('music.order')): i.fas.fa-arrow-right(aria-hidden="true")
+        button.music-loop.button-hover(type="button" title=_p('music.order'))
+            i.fas.fa-arrow-right(aria-hidden="true")
+            span.music-loop-one(aria-hidden="true") 1
     .music-volume
         button.music-volume-toggle(type="button" aria-label=_p('music.mute') aria-pressed="false")
             i.fas.fa-volume-up(aria-hidden="true")

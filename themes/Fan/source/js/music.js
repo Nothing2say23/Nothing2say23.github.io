@@ -21,8 +21,8 @@
     // 循环模式：0 顺序播放 / 1 列表循环 / 2 单曲循环 / 3 随机播放
     var LOOP_MODES = [
         { icon: 'fa-arrow-right', title: '顺序播放' },
-        { icon: 'fa-redo-alt', title: '列表循环' },
-        { icon: 'fa-redo', title: '单曲循环' },
+        { icon: 'fa-retweet', title: '列表循环' },
+        { icon: 'fa-redo-alt', title: '单曲循环', single: true },
         { icon: 'fa-random', title: '随机播放' }
     ];
 
@@ -77,6 +77,7 @@
         var m = LOOP_MODES[loopMode];
         if (icon) icon.className = 'fas ' + m.icon;
         el.loopBtn.title = m.title;
+        el.loopBtn.classList.toggle('single-track', m.single === true);
     }
 
     function updateListHighlight() {
