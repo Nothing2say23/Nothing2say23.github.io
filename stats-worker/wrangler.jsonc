@@ -4,13 +4,14 @@
   "main": "worker.mjs",
   "compatibility_date": "2025-01-01",
   "vars": {
-    "BLOG_ORIGIN": "https://nothing2say23.github.io"
+    "BLOG_ORIGIN": "https://nothing2say23.github.io",
+    "PREVIEW_ORIGIN": "http://127.0.0.1:4127"
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "blog-visit-stats",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "c1c3ac98-8826-4d3c-8a64-6dd61c06d61a"
     }
   ],
   "observability": { "enabled": false }

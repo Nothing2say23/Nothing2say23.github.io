@@ -23,12 +23,13 @@ export default {
         if (request.method !== 'POST') {
             return new Response(null, { status: 405, headers: { Allow: 'POST' } });
         }
-        if (request.headers.get('Origin') !== env.BLOG_ORIGIN) {
+        const origin = request.headers.get('Origin');
+        if (!origin || (origin !== env.BLOG_ORIGIN && origin !== env.PREVIEW_ORIGIN)) {
             return new Response(null, { status: 403 });
         }
 
         const headers = {
-            'Access-Control-Allow-Origin': env.BLOG_ORIGIN,
+            'Access-Control-Allow-Origin': origin,
             'Cache-Control': 'no-store',
             Vary: 'Origin'
         };
