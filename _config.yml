@@ -135,5 +135,5 @@ theme: Fan
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: git
-  repository: git@github.com:Nothing2say23/Nothing2say23.github.io.git
+  repository: https://github.com/Nothing2say23/Nothing2say23.github.io.git
   branch: master
