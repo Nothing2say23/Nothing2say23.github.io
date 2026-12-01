@@ -1,0 +1,85 @@
+name: Deploy Hexo
+
+# 触发方式：推送到 source 分支，或在 Actions 页面手动运行
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+
+permissions:
+  contents: write # peaceiris/actions-gh-pages 需要向 master 推送
+
+# 同一时间只跑一个部署，避免两个 job 同时推 master
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          # 注意：cache: npm 依赖 package-lock.json 存在。若将来删掉 lock 文件，
+          # 这里必须一起去掉 cache/dependency-path，否则 setup-node 会直接报错。
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Show toolchain
+        run: |
+          node -v
+          npm -v
+
+      # 用 npm ci --dry-run 探测：校验逻辑与真正的 npm ci 完全一致，
+      # 但不写 node_modules、不改 package-lock.json，失败时不会留下半成品。
+      - name: Check package-lock.json 与 package.json 是否同步
+        id: lock
+        shell: bash
+        run: |
+          set -uo pipefail
+          if npm ci --dry-run --ignore-scripts --no-audit --no-fund > /tmp/npm-ci-check.log 2>&1; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "✅ package-lock.json 与 package.json 同步，将使用 npm ci"
+            echo "### ✅ lock 同步 → \`npm ci\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "⚠️ package-lock.json 与 package.json 不同步，将回退到 npm install"
+            echo "----- npm ci --dry-run 输出（末尾 20 行）-----"
+            tail -n 20 /tmp/npm-ci-check.log || true
+            {
+              echo "### ⚠️ lock 不同步 → 回退 \`npm install\`"
+              echo ""
+              echo '```'
+              tail -n 20 /tmp/npm-ci-check.log || true
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Install dependencies (npm ci)
+        if: steps.lock.outputs.ok == 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Install dependencies (npm install fallback)
+        if: steps.lock.outputs.ok != 'true'
+        run: |
+          npm install --no-audit --no-fund
+          echo "::warning::本次部署用 npm install 兜底，建议在本地 npm install 后提交新的 package-lock.json"
+
+      - name: Build
+        run: |
+          npx hexo clean
+          npx hexo generate
+
+      - name: Deploy to master
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: master
+          force_orphan: true
+          commit_message: "Deploy from ${{ github.sha }}"
