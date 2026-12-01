@@ -77,6 +77,14 @@ music:
   autoplay: false     # 是否自动播放（浏览器通常禁止，建议 false）
   artist: The Weeknd
   album: Dawn FM
+  # 自动扫描：每次构建时扫描 source/music/，把没写进下面 playlist 的音频自动追加到歌单末尾
+  # 由 scripts/music-playlist.js 实现，新增音乐只需把文件放进目录，无需再改本文件
+  autoScan: true      # 设为 false 则只播放下面手写的 playlist
+  autoScanDir: music  # 相对 source/ 的目录
+  autoScanArtist: ''  # 标签和文件名都识别不出歌手时的兜底值，留空则不显示
+  autoScanSort: name  # name = 按文件名排序；mtime = 按文件修改时间排序（新的排在后面）
+  # 手写歌单优先且保持原顺序；同名文件不会重复追加
+  # 自动收录的文件名约定：Artist「Title」.mp3 / Artist - Title.mp3 / Title.mp3
   playlist:
     - title: "Dawn FM"
       artist: "The Weeknd"
