@@ -42,6 +42,13 @@ $ git fetch
 如下图所示：
 {% asset_img image_solution_1.png 显示页面 %}
 
+7.如需要从远端仓库更新到本地：
+``` bash
+$ git fetch origin
+$ git reset -hard origin/source
+$ git clean -fd
+```
+
 # 使用git分支保存hexo博客源码到github
 主要是新建一个新的分支，然后将本地Hexo目录保存在新分支中，然后与远程仓库关联。
 
