@@ -274,10 +274,132 @@
         });
     }
 
+    // ===== 右侧栏宽度：拖动右边缘调宽（最宽到博文栏右缘，最窄可完全收起） =====
+    var RS_STORE_KEY = 'blog_rs_width';
+    var RS_DEFAULT = 204; // 默认宽度
+    var RS_SNAP = 40;     // 拖得比这更窄就直接收起到 0（完全隐藏）
+    var RS_COLUMN = 900;  // 博文栏最大宽度：右边缘拖到这里时，侧栏左边缘正好贴住博文栏右缘
+    var RS_MAX = 1000;
+    var sidebar = document.getElementById('right-sidebar');
+    var edgeHandle = document.getElementById('sidebar-resizer');
+
+    // 最大宽度：右边缘左移到博文栏最右端为止（再往左正文就开始被压窄了）
+    function rsMax() {
+        var vw = document.documentElement.clientWidth || window.innerWidth;
+        return Math.max(240, Math.min(RS_MAX, vw - RS_COLUMN));
+    }
+
+    function applySidebarWidth(w, persist) {
+        if (!sidebar) return RS_DEFAULT;
+        w = Math.round(Math.min(rsMax(), Math.max(0, w)));
+        if (w < RS_SNAP) w = 0;
+        document.documentElement.style.setProperty('--rs-width', w + 'px');
+        if (document.body) document.body.classList.toggle('rs-collapsed', w === 0);
+        if (persist) {
+            try { localStorage.setItem(RS_STORE_KEY, String(w)); } catch (e) {}
+        }
+        return w;
+    }
+
+    function currentSidebarWidth() {
+        var v = parseFloat(document.documentElement.style.getPropertyValue('--rs-width'));
+        if (!isFinite(v) || v < 0) {
+            v = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--rs-width'));
+        }
+        if (!isFinite(v) || v < 0) v = RS_DEFAULT;
+        return v;
+    }
+
+    // 窄屏（<1200px）侧栏是抽屉：只有抽屉打开时才显示拖拽热区
+    function syncEdgeHandle() {
+        if (!edgeHandle || !sidebar) return;
+        var wide = window.innerWidth >= 1200;
+        var open = sidebar.classList.contains('open');
+        // 窄屏抽屉打开时侧栏若被拖到 0 宽，先恢复默认宽度，否则抽屉是空的
+        if (!wide && open && currentSidebarWidth() === 0) {
+            applySidebarWidth(RS_DEFAULT, false);
+        }
+        edgeHandle.hidden = !(wide || open);
+    }
+
+    function initSidebarWidth() {
+        if (!sidebar) return;
+        var stored = NaN;
+        try { stored = parseFloat(localStorage.getItem(RS_STORE_KEY)); } catch (e) {}
+        applySidebarWidth(isFinite(stored) && stored >= 0 ? stored : RS_DEFAULT, false);
+        syncEdgeHandle();
+        window.addEventListener('resize', function () {
+            applySidebarWidth(currentSidebarWidth(), false);
+            syncEdgeHandle();
+        });
+        if (window.MutationObserver) {
+            new MutationObserver(syncEdgeHandle).observe(sidebar, { attributes: true, attributeFilter: ['class'] });
+        }
+    }
+
+    function initEdgeResizer() {
+        if (!edgeHandle || !sidebar) return;
+        var dragging = false;
+        var startX = 0;
+        var startW = 0;
+        var width = 0;
+
+        edgeHandle.addEventListener('mouseenter', function () {
+            sidebar.classList.add('edge-hover');
+        });
+        edgeHandle.addEventListener('mouseleave', function () {
+            if (!dragging) sidebar.classList.remove('edge-hover');
+        });
+
+        edgeHandle.addEventListener('pointerdown', function (e) {
+            if (typeof e.button === 'number' && e.button !== 0) return;
+            dragging = true;
+            startX = e.clientX;
+            startW = currentSidebarWidth();
+            width = startW;
+            sidebar.classList.add('resizing', 'edge-hover');
+            edgeHandle.classList.add('resizing');
+            if (edgeHandle.setPointerCapture) {
+                try { edgeHandle.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            e.preventDefault();
+        });
+
+        edgeHandle.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            // 鼠标往左 → startX - clientX 为正 → 侧栏变宽
+            width = applySidebarWidth(startW + (startX - e.clientX), false);
+            e.preventDefault();
+        });
+
+        function stopDrag(e) {
+            if (!dragging) return;
+            dragging = false;
+            sidebar.classList.remove('resizing');
+            edgeHandle.classList.remove('resizing');
+            if (!edgeHandle.matches(':hover')) sidebar.classList.remove('edge-hover');
+            applySidebarWidth(width, true);
+            if (edgeHandle.releasePointerCapture && e && typeof e.pointerId === 'number') {
+                try { edgeHandle.releasePointerCapture(e.pointerId); } catch (err) {}
+            }
+        }
+
+        edgeHandle.addEventListener('pointerup', stopDrag);
+        edgeHandle.addEventListener('pointercancel', stopDrag);
+
+        // 双击热区：恢复默认宽度
+        edgeHandle.addEventListener('dblclick', function (e) {
+            e.preventDefault();
+            applySidebarWidth(RS_DEFAULT, true);
+        });
+    }
+
     window.addEventListener('pagehide', saveState);
     window.addEventListener('beforeunload', saveState);
 
     // 初始化
+    initSidebarWidth();
+    initEdgeResizer();
     saved = restoreState();
     updateLoopUI();
     updateVolumeUI();

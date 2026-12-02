@@ -298,17 +298,22 @@ body::after
     padding-inline: 10px
 
 // ============ 右侧栏 ============
+// 右侧栏宽度由 JS 写入的 CSS 变量 --rs-width 控制（音乐播放列表左侧的拖拽柄会改它）
 $right-sidebar-width = 204px
+$right-sidebar-min = 200px
+$right-sidebar-max = 560px
 
 #right-sidebar
   position: absolute
   top: 0
   bottom: 0
-  right: -($right-sidebar-width)
-  width: $right-sidebar-width
+  right: unquote("calc(-1 * var(--rs-width, 204px))")
+  width: unquote("var(--rs-width, 204px)")
+  min-width: 0
   box-sizing: border-box
   z-index: 10
   overflow-y: auto
+  overflow-x: hidden
   scrollbar-width: none
   background: rgba(5, 6, 10, 0.92)
   border-left: 1px solid rgba(0, 240, 255, 0.4)
@@ -318,6 +323,9 @@ $right-sidebar-width = 204px
     display: none
   &.open
     right: 0
+  &.resizing
+    transition: none
+    border-left-color: $color-theme
 
 .right-sidebar-inner
   display: flex
@@ -351,11 +359,77 @@ $right-sidebar-width = 204px
     background: rgba(0, 240, 255, 0.3)
     box-shadow: 0 0 12px rgba(0, 240, 255, 0.5)
 
+// 鼠标移到右边缘：分隔线高亮加粗
+#right-sidebar.edge-hover,
+#right-sidebar.resizing
+  border-left-color: $color-theme
+  box-shadow: -10px 0 26px rgba(255, 42, 109, 0.35)
+
+// 右边缘拖拽热区：固定定位，跟着 --rs-width 走，鼠标移上去才显示霓虹分隔线
+#sidebar-resizer
+  position: fixed
+  top: 0
+  bottom: 0
+  right: unquote("calc(var(--rs-width, 204px) - 7px)")
+  width: 16px
+  z-index: 10050
+  cursor: ew-resize
+  touch-action: none
+  user-select: none
+  background: transparent
+  &[hidden]
+    display: none
+  .sidebar-resizer-grip
+    position: absolute
+    top: 0
+    left: 7px
+    width: 2px
+    height: 100%
+    background: rgba(0, 240, 255, 0)
+    transition: background 0.2s, box-shadow 0.2s, left 0.2s, width 0.2s
+  .sidebar-resizer-icon
+    display: none
+  &:hover .sidebar-resizer-grip,
+  &.resizing .sidebar-resizer-grip
+    left: 6px
+    width: 4px
+    background: $color-theme
+    box-shadow: 0 0 12px $color-theme
+
+// 侧栏被拖到完全收起时：右边缘只留一个小把手，往左拖即可展开
+body.rs-collapsed
+  #sidebar-resizer
+    top: 50%
+    bottom: auto
+    right: 0
+    width: 24px
+    height: 72px
+    transform: translateY(-50%)
+    border: 1px solid rgba(0, 240, 255, 0.5)
+    border-right: none
+    border-radius: 8px 0 0 8px
+    background: rgba(0, 240, 255, 0.12)
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.25)
+    .sidebar-resizer-grip
+      display: none
+    .sidebar-resizer-icon
+      display: block
+      position: absolute
+      top: 50%
+      left: 50%
+      margin: -7px 0 0 -6px
+      font-size: 13px
+      color: $color-theme
+  #right-sidebar
+    border-left-color: transparent
+    box-shadow: none
+    pointer-events: none
+
 @media screen and (min-width: 1200px)
   #right-sidebar
     right: 0
   #main-container
-    margin-right: $right-sidebar-width
+    margin-right: unquote("var(--rs-width, 204px)")
   #right-side-button
     display: none
   #content-outer #content-inner
@@ -572,6 +646,7 @@ $right-sidebar-width = 204px
         cursor: pointer
 
   .music-playlist
+    position: relative
     display: none
     margin-top: 12px
     border: 1px solid rgba(0, 240, 255, 0.3)
@@ -589,7 +664,7 @@ $right-sidebar-width = 204px
       color: $color-theme
       letter-spacing: 1px
     .music-track-list
-      max-height: 168px
+      max-height: 214px
       overflow-y: auto
       scrollbar-width: none
       &::-webkit-scrollbar
@@ -609,19 +684,29 @@ $right-sidebar-width = 204px
         flex: 0 0 20px
         margin-right: 6px
       .music-track-info
+        flex: 1 1 auto
         min-width: 0
         overflow: hidden
+        // 歌名在上、歌手在下（各自独立成块，互不挤占同一行）
         .music-track-title
+          display: block
           font-family: $pixel-read
           font-size: 15px
+          line-height: 1.3
           color: $color-font
           white-space: nowrap
           overflow: hidden
           text-overflow: ellipsis
         .music-track-artist
+          display: block
+          margin-top: 2px
           font-family: $pixel-read
           font-size: 12px
+          line-height: 1.2
           color: rgba(207, 227, 255, 0.55)
+          white-space: nowrap
+          overflow: hidden
+          text-overflow: ellipsis
       &:hover
         background: rgba(0, 240, 255, 0.1)
         border-left-color: $color-theme

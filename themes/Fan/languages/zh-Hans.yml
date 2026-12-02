@@ -100,6 +100,7 @@ music:
   play: 播放
   pause: 暂停
   order: 顺序播放
+  resize: 拖动调整右边栏宽度（拖到最右收起，双击复位）
   loop_all: 列表循环
   loop_one: 单曲循环
   shuffle: 随机播放

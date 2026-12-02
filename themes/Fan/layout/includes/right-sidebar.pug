@@ -45,6 +45,9 @@
                                         span.archive-post-date= post.date.format('MM-DD')
         .right-sidebar-spacer
         include music-player.pug
+#sidebar-resizer(role="separator" aria-orientation="vertical" aria-label=_p('music.resize') title=_p('music.resize'))
+    span.sidebar-resizer-grip(aria-hidden="true")
+    i.fas.fa-chevron-left.sidebar-resizer-icon(aria-hidden="true")
 script.
     // 窄屏下右侧栏开关（宽屏由 CSS 常驻显示）+ 归档下拉
     (function () {
