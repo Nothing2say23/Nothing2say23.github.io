@@ -2,7 +2,7 @@
  * 作用：离线支持。首次在线浏览后，页面与静态资源会被缓存，断网时仍可阅读。
  * 每次重新部署时，请把 CACHE_VERSION 加一（如 v1 -> v2），以强制刷新旧缓存。
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = 'shell-' + CACHE_VERSION;
 const PAGE_CACHE = 'pages-' + CACHE_VERSION;
 
@@ -11,7 +11,7 @@ const PRECACHE = [
   '/',
   '/manifest.json',
   '/favicon.ico',
-  '/avatar.png',
+  '/avatar-pixel.png',
   '/css/fan.css',
   '/css/thirdparty/jquery.mCustomScrollbar.min.css',
   '/js/thirdparty/jquery-3.3.1.min.js',
