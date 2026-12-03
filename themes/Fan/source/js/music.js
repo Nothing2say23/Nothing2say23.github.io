@@ -143,29 +143,142 @@
         if (p && p.catch) p.catch(function () {});
     }
 
-    // 点击「下一首」：无论循环模式都跳下一首
+    // ===== 随机播放：随机因子取自当天日期，每轮把整个曲单随机播一遍 =====
+    // 规则：一轮内每首恰好播放一次；一轮结束后重新洗牌，从随机一首开始下一轮。
+    var shuffle = { order: [], pos: 0, round: 0, active: false };
+
+    function dateFactor() {
+        var d = new Date();
+        return (d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) >>> 0;
+    }
+
+    // mulberry32：由种子复现的轻量随机数；种子 = 当天日期 + 轮次
+    function seededRandom(seed) {
+        var a = seed >>> 0;
+        return function () {
+            a = (a + 0x6D2B79F5) >>> 0;
+            var t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = Math.imul(t ^ (t >>> 7), 61 | t) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+
+    function makeShuffleOrder(seed, firstIndex) {
+        var order = [];
+        for (var i = 0; i < playlist.length; i++) order.push(i);
+        var rand = seededRandom(seed);
+        for (var j = order.length - 1; j > 0; j--) {
+            var k = Math.floor(rand() * (j + 1));
+            var tmp = order[j];
+            order[j] = order[k];
+            order[k] = tmp;
+        }
+        if (typeof firstIndex === 'number' && order.length) {
+            var at = order.indexOf(firstIndex);
+            if (at > 0) {
+                order.splice(at, 1);
+                order.unshift(firstIndex);
+            }
+        }
+        return order;
+    }
+
+    // 开始新的一轮：firstIndex 固定为本轮第一首；avoidIndex 避免新一轮开头重复上一轮结尾
+    function startShuffleRound(firstIndex, avoidIndex) {
+        var seed = (dateFactor() ^ Math.imul(shuffle.round + 1, 0x9E3779B1)) >>> 0;
+        var order = makeShuffleOrder(seed, firstIndex);
+        if (typeof avoidIndex === 'number' && order.length > 1 && order[0] === avoidIndex) {
+            var swapAt = 1 + Math.floor(seededRandom(seed ^ 0x85EBCA6B)() * (order.length - 1));
+            var tmp = order[0];
+            order[0] = order[swapAt];
+            order[swapAt] = tmp;
+        }
+        shuffle.order = order;
+        shuffle.pos = 0;
+        shuffle.round++;
+        shuffle.active = true;
+        return order.length ? order[0] : current;
+    }
+
+    // 本轮顺序与当前曲单/当前曲目不匹配时，从当前曲目重新开一轮
+    function ensureShuffleRound() {
+        var order = shuffle.order;
+        if (!shuffle.active || order.length !== playlist.length || order[shuffle.pos] !== current) {
+            startShuffleRound(current, null);
+        }
+    }
+
+    function restartCurrent() {
+        audio.currentTime = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+    }
+
+    // 随机播放的「下一首」：沿本轮顺序往下；一轮播完则重新洗牌再开一轮
+    function shuffleNext() {
+        ensureShuffleRound();
+        if (shuffle.pos + 1 < shuffle.order.length) {
+            shuffle.pos++;
+            playIndex(shuffle.order[shuffle.pos]);
+        } else {
+            playIndex(startShuffleRound(null, current));
+        }
+    }
+
+    // 随机播放的「上一首」：回到本轮上一首；已是本轮第一首则重播当前
+    function shufflePrev() {
+        ensureShuffleRound();
+        if (shuffle.pos > 0) {
+            shuffle.pos--;
+            playIndex(shuffle.order[shuffle.pos]);
+        } else {
+            restartCurrent();
+        }
+    }
+
+    // 点击「下一首」：随机模式按洗牌顺序，其余模式顺序前进
     function manualNext() {
+        if (loopMode === 3) {
+            shuffleNext();
+            return;
+        }
         var n = current + 1;
-        if (n >= playlist.length) n = 0;
+        if (n >= playlist.length) {
+            if (loopMode === 1) { // 列表循环：回到第一首
+                n = 0;
+            } else { // 顺序 / 单曲：最后一首不再往后
+                return;
+            }
+        }
         playIndex(n);
+    }
+
+    // 点击「上一首」
+    function manualPrev() {
+        if (loopMode === 3) {
+            shufflePrev();
+            return;
+        }
+        var p = current - 1;
+        if (p < 0) {
+            if (loopMode === 1) {
+                p = playlist.length - 1;
+            } else {
+                restartCurrent();
+                return;
+            }
+        }
+        playIndex(p);
     }
 
     // 播放结束：按循环模式决定下一曲
     function onEnded() {
         if (loopMode === 2) { // 单曲循环：重播本曲
-            audio.currentTime = 0;
-            var p1 = audio.play();
-            if (p1 && p1.catch) p1.catch(function () {});
+            restartCurrent();
             return;
         }
-        if (loopMode === 3) { // 随机播放：随机选一首不同的
-            var next = current;
-            if (playlist.length > 1) {
-                do {
-                    next = Math.floor(Math.random() * playlist.length);
-                } while (next === current);
-            }
-            playIndex(next);
+        if (loopMode === 3) { // 随机播放：本轮顺序里的下一首
+            shuffleNext();
             return;
         }
         var n = current + 1;
@@ -181,11 +294,18 @@
     }
 
     el.playBtn.addEventListener('click', togglePlay);
-    el.prevBtn.addEventListener('click', function () { playIndex(current - 1); });
+    el.prevBtn.addEventListener('click', manualPrev);
     el.nextBtn.addEventListener('click', manualNext);
     if (el.loopBtn) {
         el.loopBtn.addEventListener('click', function () {
             loopMode = (loopMode + 1) % LOOP_MODES.length;
+            if (loopMode === 3) {
+                // 切到随机播放：以当前曲目为本轮第一首，其余曲目重新洗牌
+                shuffle.active = false;
+                ensureShuffleRound();
+            } else {
+                shuffle.active = false;
+            }
             updateLoopUI();
             saveState();
         });
@@ -204,6 +324,14 @@
             var idx = parseInt(item.getAttribute('data-index'), 10);
             if (!isNaN(idx) && idx >= 0 && idx < playlist.length) {
                 playIndex(idx);
+                if (loopMode === 3) {
+                    // 点选曲目：从它开始继续本轮；不在本轮里则重开一轮
+                    if (!shuffle.active || shuffle.order.indexOf(idx) < 0) {
+                        startShuffleRound(idx, null);
+                    } else {
+                        shuffle.pos = shuffle.order.indexOf(idx);
+                    }
+                }
             }
         });
     }
@@ -274,12 +402,14 @@
         });
     }
 
-    // ===== 右侧栏宽度：拖动右边缘调宽（最宽到博文栏右缘，最窄可完全收起） =====
+    // ===== 右侧栏宽度：拖动右边缘调宽（最宽到博文栏右缘，一直拖到 0 即完全收起） =====
     var RS_STORE_KEY = 'blog_rs_width';
     var RS_DEFAULT = 204; // 默认宽度
-    var RS_SNAP = 40;     // 拖得比这更窄就直接收起到 0（完全隐藏）
     var RS_COLUMN = 900;  // 博文栏最大宽度：右边缘拖到这里时，侧栏左边缘正好贴住博文栏右缘
     var RS_MAX = 1000;
+    // 侧栏收窄时的内容淡出区间：宽度从 RS_FADE_START 降到 RS_FADE_END 时内容渐隐，最后只剩霓虹边条
+    var RS_FADE_START = 140;
+    var RS_FADE_END = 20;
     var sidebar = document.getElementById('right-sidebar');
     var edgeHandle = document.getElementById('sidebar-resizer');
 
@@ -289,16 +419,70 @@
         return Math.max(240, Math.min(RS_MAX, vw - RS_COLUMN));
     }
 
+    function rsFade(w) {
+        if (w >= RS_FADE_START) return 1;
+        if (w <= RS_FADE_END) return 0;
+        return (w - RS_FADE_END) / (RS_FADE_START - RS_FADE_END);
+    }
+
     function applySidebarWidth(w, persist) {
         if (!sidebar) return RS_DEFAULT;
         w = Math.round(Math.min(rsMax(), Math.max(0, w)));
-        if (w < RS_SNAP) w = 0;
+        if (w < 1) w = 0;
         document.documentElement.style.setProperty('--rs-width', w + 'px');
+        document.documentElement.style.setProperty('--rs-fade', rsFade(w).toFixed(3));
         if (document.body) document.body.classList.toggle('rs-collapsed', w === 0);
         if (persist) {
             try { localStorage.setItem(RS_STORE_KEY, String(w)); } catch (e) {}
         }
+        syncHeaderFit();
         return w;
+    }
+
+    // ===== 播放器标题自适应：侧栏太窄时「音乐」两个字隐藏，歌单按钮文字被边框逐字盖住 =====
+    var headerEl = root.querySelector('.music-player-header');
+    var titleEl = root.querySelector('.music-player-title');
+    var toggleEl = root.querySelector('.music-playlist-toggle');
+    var musicIconEl = headerEl ? headerEl.querySelector('.fa-music') : null;
+    var titleNeed = 0;  // 「音乐」两字的自然宽度
+    var toggleNeed = 0; // 歌单按钮的完整宽度（含边框）
+
+    function measureHeaderParts() {
+        if (!headerEl || !titleEl || !toggleEl) return;
+        headerEl.classList.remove('title-collapsed');
+        var range = document.createRange();
+        range.selectNodeContents(titleEl);
+        var rect = range.getBoundingClientRect();
+        titleNeed = rect.width || titleEl.scrollWidth || 0;
+        var prevFlex = toggleEl.style.flex;
+        toggleEl.style.flex = '0 0 auto';
+        toggleNeed = toggleEl.getBoundingClientRect().width;
+        toggleEl.style.flex = prevFlex;
+    }
+
+    function syncHeaderFit() {
+        if (!headerEl || !titleEl || !toggleEl || !musicIconEl) return;
+        if (!titleNeed || !toggleNeed) measureHeaderParts();
+        if (!titleNeed || !toggleNeed) return;
+        var iconStyle = window.getComputedStyle(musicIconEl);
+        var iconW = musicIconEl.getBoundingClientRect().width + (parseFloat(iconStyle.marginRight) || 0);
+        var avail = headerEl.clientWidth - iconW - toggleNeed;
+        // 放不下「音乐」就整段隐藏；加宽到放得下再显示
+        headerEl.classList.toggle('title-collapsed', avail < titleNeed - 0.5);
+    }
+
+    function initHeaderFit() {
+        if (!headerEl || !titleEl || !toggleEl) return;
+        measureHeaderParts();
+        syncHeaderFit();
+        // 像素字体异步加载完成后重新量一次，避免用回退字体算出的宽度
+        if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+            document.fonts.ready.then(function () {
+                measureHeaderParts();
+                syncHeaderFit();
+            });
+        }
+        window.addEventListener('resize', syncHeaderFit);
     }
 
     function currentSidebarWidth() {
@@ -394,16 +578,105 @@
         });
     }
 
+    // ===== 音乐电台：曲目 API =====
+
+    // 与构建脚本一致的“文件名 → 标题 / 歌手”推断
+    function parseAudioName(name) {
+        var base = String(name || '').replace(/\.[^.]+$/, '').trim();
+        var m = /^(.+?)\s*[「『](.+?)[」』]\s*$/.exec(base);
+        if (m) return { artist: m[1].trim(), title: m[2].trim() };
+        m = /^(.+?)\s+[-–—]\s+(.+)$/.exec(base);
+        if (m) return { artist: m[1].trim(), title: m[2].trim() };
+        var pretty = base.replace(/[_.]+/g, ' ').replace(/\s*[-–—]\s*/g, ' ').split(/\s+/).filter(Boolean)
+            .map(function (w) { return /^[a-z]/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : w; })
+            .join(' ');
+        return { title: pretty || base, artist: '' };
+    }
+
+    function renderTrackItem(track, idx) {
+        if (!el.list) return;
+        var node = document.createElement('div');
+        node.className = 'music-track-item';
+        node.setAttribute('data-index', String(idx));
+
+        var indexEl = document.createElement('span');
+        indexEl.className = 'music-track-index';
+        indexEl.textContent = String(idx + 1).padStart(2, '0');
+
+        var info = document.createElement('div');
+        info.className = 'music-track-info';
+
+        var titleEl = document.createElement('div');
+        titleEl.className = 'music-track-title';
+        titleEl.textContent = track.title || '';
+
+        var artistEl = document.createElement('div');
+        artistEl.className = 'music-track-artist';
+        artistEl.textContent = track.artist || '';
+
+        info.appendChild(titleEl);
+        info.appendChild(artistEl);
+        node.appendChild(indexEl);
+        node.appendChild(info);
+        el.list.appendChild(node);
+    }
+
+    function addTrack(track) {
+        playlist.push(track);
+        renderTrackItem(track, playlist.length - 1);
+        // 曲单变化后本轮随机顺序作废，按当前曲目重开一轮（把新曲目纳入本轮）
+        if (shuffle.active && loopMode === 3) startShuffleRound(current, null);
+        return playlist.length - 1;
+    }
+
+    function snapshotTracks() {
+        return playlist.map(function (t) {
+            return { title: t.title, artist: t.artist, src: t.src };
+        });
+    }
+
+    var changeCbs = [];
+
+    function fireChange() {
+        changeCbs.forEach(function (cb) { try { cb(); } catch (err) {} });
+    }
+
+    // 本页临时试听：把选中的文件加进当前播放器（只存在于本次会话；正式保存由上传接口提交到仓库）
+    function addUpload(file) {
+        var parsed = parseAudioName(file && file.name);
+        return addTrack({
+            title: parsed.title,
+            artist: parsed.artist,
+            src: URL.createObjectURL(file)
+        });
+    }
+
+    window.BlogMusic = {
+        addUpload: function (file) {
+            var track = addUpload(file);
+            fireChange();
+            return track;
+        },
+        stop: function () { try { audio.pause(); } catch (err) {} },
+        pause: function () { try { audio.pause(); } catch (err) {} },
+        getAll: snapshotTracks,
+        isPlaying: function () { return !!playing; },
+        onReady: function (cb) { if (typeof cb === 'function') { try { cb(); } catch (err) {} } },
+        onChange: function (cb) { if (typeof cb === 'function') changeCbs.push(cb); }
+    };
+
     window.addEventListener('pagehide', saveState);
     window.addEventListener('beforeunload', saveState);
 
     // 初始化
+    initHeaderFit();
     initSidebarWidth();
     initEdgeResizer();
     saved = restoreState();
     updateLoopUI();
     updateVolumeUI();
     load(current);
+    if (loopMode === 3) ensureShuffleRound();
     if (cfg.autoplay && !saved) {
         var p = audio.play();
         if (p && p.catch) p.catch(function () {});

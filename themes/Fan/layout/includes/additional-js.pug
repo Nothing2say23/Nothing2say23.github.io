@@ -1,2 +1,4 @@
 if (theme.algolia_search.enable)
   script(src=url_for('/js/search/algolia.js'))
+if page && page.layout === 'radio'
+  script(src=url_for('/js/radio.js'))

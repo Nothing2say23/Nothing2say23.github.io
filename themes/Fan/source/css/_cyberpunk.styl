@@ -333,6 +333,11 @@ $right-sidebar-max = 560px
   height: 100%
   padding: 12px
   box-sizing: border-box
+  // JS 按侧栏宽度写入 --rs-fade：收窄到一定程度后内容整体淡出，最后只剩一条霓虹边条
+  opacity: unquote("var(--rs-fade, 1)")
+  transition: opacity 0.2s ease
+#right-sidebar.resizing .right-sidebar-inner
+  transition: none
 
 .right-sidebar-spacer
   flex: 1 1 auto
@@ -450,6 +455,7 @@ body.rs-collapsed
     padding-bottom: 8px
     border-bottom: 1px solid rgba(0, 240, 255, 0.3)
     .fa-music
+      flex: 0 0 auto
       color: $color-sub-theme
       margin-right: 8px
     .music-player-title
@@ -457,17 +463,24 @@ body.rs-collapsed
       font-size: 12px
       color: $color-theme
       letter-spacing: 1px
-      flex: 1
+      flex: 1 1 auto
       min-width: 0
+      white-space: nowrap
+      overflow: hidden
+    // 侧栏收窄到「音乐」两字将与歌单按钮边框重合时，整段标题隐藏，只留音符图标
+    &.title-collapsed .music-player-title
+      display: none
     .music-playlist-toggle
       display: inline-flex
       align-items: center
       justify-content: center
       gap: 6px
       min-height: 36px
+      min-width: 46px
       padding: 4px 8px
       margin-left: auto
-      flex: 0 0 auto
+      flex: 0 1 auto
+      overflow: hidden
       box-sizing: border-box
       border: 1px solid rgba(0, 240, 255, 0.5)
       border-radius: 4px
@@ -478,6 +491,14 @@ body.rs-collapsed
       line-height: 1.2
       white-space: nowrap
       cursor: pointer
+      > i
+        flex: 0 0 auto
+      // 侧栏继续收窄时，按钮跟着变窄，像被右边缘“推进来的边框”逐字盖住「播放列表」
+      .music-playlist-text
+        flex: 1 1 auto
+        min-width: 0
+        overflow: hidden
+        white-space: nowrap
       .music-playlist-chevron
         font-size: 9px
       &:hover
@@ -560,16 +581,24 @@ body.rs-collapsed
       i
         font-size: 15px
     .music-loop
+      position: relative
       border-color: rgba(255, 46, 151, 0.5)
       color: $color-sub-theme
-      gap: 3px
+      gap: 0
+      // 单曲循环：数字 1 居中叠在循环符号上，而不是排在右侧
       .music-loop-one
         display: none
+        position: absolute
+        top: 50%
+        left: 50%
+        transform: translate(-50%, -50%)
+        font-family: $pixel-read
         font-size: 11px
         font-weight: 700
         line-height: 1
+        pointer-events: none
       &.single-track .music-loop-one
-        display: inline
+        display: block
       &:hover
         background: rgba(255, 46, 151, 0.2)
         box-shadow: 0 0 10px rgba(255, 46, 151, 0.5)

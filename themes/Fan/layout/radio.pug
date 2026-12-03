@@ -1,0 +1,41 @@
+extends includes/layout.pug
+
+block content
+    .radio-page
+        header.radio-hero
+            h1.radio-hero-title
+                i.fas.fa-broadcast-tower(aria-hidden="true")
+                span 音乐电台
+            p.radio-hero-sub CYBER RADIO · 上传 · 调制 · 试听
+
+        section.radio-card.radio-upload-card(aria-labelledby="radio-upload-title")
+            .radio-card-head
+                span.radio-card-index 01
+                h2#radio-upload-title.radio-card-title 上传音乐
+            label.radio-drop(for="radio-file")
+                i.fas.fa-cloud-upload-alt.radio-drop-icon(aria-hidden="true")
+                span.radio-drop-text 点击选择，或把音乐文件拖到这里
+                span.radio-drop-hint 支持 mp3 / m4a / wav / ogg / flac 等，可多选
+            input#radio-file.radio-file-input(type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.flac,.wav")
+            .radio-upload-actions
+                button#radio-upload-again.radio-btn.radio-btn-ghost(type="button") 继续添加
+                p.radio-upload-status#radio-upload-status
+            .radio-gh-row
+                label.radio-gh-label(for="radio-gh-token") GitHub
+                input#radio-gh-token.radio-gh-input(type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 GitHub Token（仅保存在本机浏览器）")
+                button#radio-gh-save.radio-btn.radio-btn-ghost(type="button") 保存
+            .radio-upload-list#radio-upload-list
+
+        section.radio-card.radio-eq-card(aria-labelledby="radio-eq-title")
+            .radio-card-head
+                span.radio-card-index 02
+                h2#radio-eq-title.radio-card-title 调制音乐
+                span.radio-card-badge 8 BAND · 不保存
+            .radio-eq-controls
+                label.radio-select-label(for="radio-eq-track") 曲目
+                select#radio-eq-track.radio-select
+                button#radio-eq-play.radio-btn.radio-btn-primary(type="button") 播放
+                span#radio-eq-status.radio-eq-status 请选择一首曲目
+            .radio-eq-sliders#radio-eq-sliders
+            .radio-eq-footer
+                button#radio-eq-reset.radio-btn.radio-btn-ghost(type="button") 全部复位为 -20 dBFS
