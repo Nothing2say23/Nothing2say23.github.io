@@ -29,6 +29,13 @@ html(lang=config.language)
             each url in theme.stylesheets
                 link(rel='stylesheet', href=url_for(url))
         link(rel="icon", href=url_for(theme.favicon))
+        link(rel="manifest" href=url_for('/manifest.json'))
+        meta(name="theme-color" content="#05060a")
+        meta(name="mobile-web-app-capable" content="yes")
+        meta(name="apple-mobile-web-app-capable" content="yes")
+        meta(name="apple-mobile-web-app-status-bar-style" content="black")
+        meta(name="apple-mobile-web-app-title" content=config.title)
+        link(rel="VVVVVVVVVVVVVV" href=url_for('/VVVVVVVVVVVVVV.jpg'))
         include ./head.pug
         include ./config.pug
     body
@@ -58,3 +65,11 @@ html(lang=config.language)
                 //script(src=url)
         include ./search/index.pug
         include ./additional-js.pug
+        script.
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('!{url_for("/sw.js")}').catch(function (err) {
+                        console.error('Service Worker 注册失败：', err);
+                    });
+                });
+            }
