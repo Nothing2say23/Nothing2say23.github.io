@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="description" content="Scoop 安装"><meta name="keywords" content="Git,Scoop"><meta name="author" content="Pbf,undefined"><meta name="copyright" content="Pbf"><title>Scoop 安装【Nothing2say's Blog】</title><link rel="stylesheet" href="/css/fan.css"><link rel="stylesheet" href="/css/thirdparty/jquery.mCustomScrollbar.min.css"><link rel="stylesheet" href="https://imsun.github.io/gitment/style/default.css"><link rel="icon" href="/favicon.ico"><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#05060a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Nothing2say's Blog"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.4/dist/instantsearch.min.css"><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.4/dist/instantsearch-theme-algolia.min.css"><script src="https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.4"></script><!-- link(rel="dns-prefetch" href="https://cdn.jsdelivr.net")--><!-- link(rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/instantsearch.js@2.1.1/dist/instantsearch.min.css")--><!-- script(src="https://cdn.jsdelivr.net/npm/instantsearch.js@2.1.1/dist/instantsearch.min.js" defer)--><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323@5/index.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;display=swap"><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script><!-- script(src=url_for("/js/mathjax/mathjax.js"))--><script type="text/x-mathjax-config">MathJax.Hub.Config({
+    tex2jax: {inlineMath: [['$', '$'], ['\\(', '\\)']]}
+});
+</script><script>var isPassword = '' || false;
+if (isPassword) {
+    if (prompt('请输入文章密码') !== '') {
+        alert('密码错误！');
+        history.back();
+    }
+}</script><script>window.GLOBAL_CONFIG = {
+  root: '/',
+  algolia: {"appId":"RKK0DB0GMP","apiKey":"56182324eab4033106e19b53bec717b4","indexName":"Nothing2say","hits":{"per_page":10},"languages":{"input_placeholder":"搜索文章","hits_empty":"找不到您查询的内容:${query}","hits_stats":"找到 ${hits} 条结果，用时 ${time} 毫秒"}},
+  localSearch: undefined,
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  gitment: {},
+  valine: {},
+  twikoo: {},
+  music: {"enable":true,"volume":0.6,"autoplay":false,"artist":"The Weeknd","album":"Dawn FM","autoScan":true,"autoScanDir":"music","autoScanArtist":"","autoScanSort":"name","playlist":[{"title":"Dawn FM","artist":"The Weeknd","src":"/music/dawn-fm.mp3"},{"title":"Gasoline","artist":"The Weeknd","src":"/music/gasoline.mp3"},{"title":"How Do I Make You Love Me?","artist":"The Weeknd","src":"/music/how-do-i-make-you-love-me.mp3"},{"title":"Take My Breath","artist":"The Weeknd","src":"/music/take-my-breath.mp3"},{"title":"Sacrifice","artist":"The Weeknd","src":"/music/sacrifice.mp3"},{"title":"A Tale by Quincy","artist":"The Weeknd","src":"/music/a-tale-by-quincy.mp3"},{"title":"Out of Time","artist":"The Weeknd","src":"/music/out-of-time.mp3"},{"title":"Here We Go… Again","artist":"The Weeknd","src":"/music/here-we-go-again.mp3"},{"title":"Best Friends","artist":"The Weeknd","src":"/music/best-friends.mp3"},{"title":"Is There Someone Else?","artist":"The Weeknd","src":"/music/is-there-someone-else.mp3"},{"title":"Starry Eyes","artist":"The Weeknd","src":"/music/starry-eyes.mp3"},{"title":"Every Angel Is Terrifying","artist":"The Weeknd","src":"/music/every-angel-is-terrifying.mp3"},{"title":"Don't Break My Heart","artist":"The Weeknd","src":"/music/dont-break-my-heart.mp3"},{"title":"I Heard You're Married","artist":"The Weeknd","src":"/music/i-heard-youre-married.mp3"},{"title":"Less Than Zero","artist":"The Weeknd","src":"/music/less-than-zero.mp3"},{"title":"Phantom Regret by Jim","artist":"The Weeknd","src":"/music/phantom-regret-by-jim.mp3"},{"title":"Main Theme_HQ.kgg","artist":"A.L.I.S.O.N","src":"/music/A.L.I.S.O.N%20-%20Main%20Theme_HQ.kgg.flac"},{"title":"My jealousy","artist":"DJMAX","src":"/music/DJMAX%E3%80%8CMy%20jealousy%E3%80%8D.mp3"},{"title":"Pink + White","artist":"Frank Ocean","src":"/music/Frank%20Ocean%E3%80%8CPink%20%2B%20White%E3%80%8D.mp3"},{"title":"Flower In A Hurricane","artist":"Justice","src":"/music/Justice%E3%80%8CFlower%20In%20A%20Hurricane%E3%80%8D.mp3"},{"title":"My Only Vice","artist":"The Weeknd & Justice","src":"/music/The%20Weeknd%20%26%20Justice%E3%80%8CMy%20Only%20Vice%E3%80%8D.mp3"}]},
+  sinceDate: '2023-08-03',
+  stats: {"enable":true,"endpoint":"https://blog-visit-stats.rukiakuchike89.workers.dev/visit"}
+}</script><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Nothing2say's Blog" type="application/atom+xml">
+</head><body><canvas id="universe"></canvas><div id="page-layout"><header><div id="menu-outer"><i class="menu-list-icon fas fa-bars"></i><nav id="menu-inner"><a class="menu-item" href="/">首页</a><a class="menu-item" href="/tags">标签</a><a class="menu-item" href="/categories">分类</a><a class="menu-item" href="/archives">归档</a><a class="menu-item" href="/about">关于</a><a class="menu-item" href="/radio/">音乐电台</a></nav><div class="right-info"><a class="search social-icon"><i class="fas fa-search"></i><span> 搜索</span></a><a class="title-name" href="/">Nothing2say's Blog</a><span id="now-time"></span></div></div></header><div id="page-content"><div id="sidebar"><div class="toggle-sidebar-info button-hover"><span data-toggle="文章目录">站点概览</span></div><div class="sidebar-toc"><div class="sidebar-toc-title">目录</div><div class="sidebar-toc-progress"><span class="progress-notice">您已阅读了</span><span class="progress-num">0</span><span class="progress-percentage">%</span><div class="sidebar-toc-progress-bar"></div></div><div class="sidebar-toc-content" id="sidebar-toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Scoop-%E5%AE%89%E8%A3%85%E6%B5%81%E7%A8%8B%EF%BC%88%E6%9B%B4%E6%96%B0%E4%B8%AD%EF%BC%89"><span class="toc-number">1.</span> <span class="toc-text">Scoop 安装流程（更新中）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E8%AE%BE%E7%BD%AE%E4%B8%80%E4%B8%AA%E5%AE%89%E8%A3%85%E7%9B%AE%E5%BD%95%EF%BC%9A"><span class="toc-number">1.1.</span> <span class="toc-text">1. 设置一个安装目录：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%AE%89%E8%A3%85%E5%89%8D%E5%87%86%E5%A4%87"><span class="toc-number">1.2.</span> <span class="toc-text">2. 安装前准备</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%9C%A8PowerShell%E4%B8%AD%E8%AE%BE%E7%BD%AEScoop%E5%AE%89%E8%A3%85%E6%9D%83%E9%99%90"><span class="toc-number">1.3.</span> <span class="toc-text">3. 在PowerShell中设置Scoop安装权限</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%89%E8%A3%85"><span class="toc-number">1.4.</span> <span class="toc-text">4. 自定义安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E"><span class="toc-number">1.5.</span> <span class="toc-text">5.使用说明</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E9%94%99%E8%AF%AF%E6%95%B4%E7%90%86"><span class="toc-number">1.6.</span> <span class="toc-text">6. 错误整理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E7%9B%B8%E5%85%B3%E5%B7%A5%E5%85%B7%E5%AF%B9%E6%AF%94"><span class="toc-number">1.7.</span> <span class="toc-text">7.相关工具对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-%E7%A4%BE%E5%8C%BA%E6%8F%90%E4%BE%9B%E7%9A%84-bucket"><span class="toc-number">1.8.</span> <span class="toc-text">8. 社区提供的 bucket</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-%E7%9B%B8%E5%85%B3%E9%93%BE%E6%8E%A5%E5%92%8C%E5%8F%82%E8%80%83"><span class="toc-number">1.9.</span> <span class="toc-text">9. 相关链接和参考</span></a></li></ol></li></ol></div></div><div class="author-info hide"><div class="author-info-avatar"><img class="author-info-avatar-img" src="/avatar-pixel.png"></div><div class="author-info-name">Pbf</div><div class="author-info-description">有鱼不摸还是人吗</div><div class="links-buttons"><a class="links-button button-hover" href="https://github.com/Nothing2say23" target="_blank">GitHub<i class="icon-dot bg-color8"></i></a><a class="links-button button-hover" href="mailto:2211794569@qq.com" target="_blank">E-Mail<i class="icon-dot bg-color7"></i></a><a class="links-button button-hover" href="tencent://message/?uin=2211794569&amp;Site=&amp;Menu=yes" target="_blank">QQ<i class="icon-dot bg-color8"></i></a></div><div class="author-info-articles"><a class="author-info-articles-archives article-meta" href="/archives"><span class="pull-top">日志</span><span class="pull-bottom">5</span></a><a class="author-info-articles-tags article-meta" href="/tags"><span class="pull-top">标签</span><span class="pull-bottom">5</span></a><a class="author-info-articles-categories article-meta" href="/categories"><span class="pull-top">分类</span><span class="pull-bottom">2</span></a></div><div class="friend-link"><a class="friend-link-text" href="https://kalzncc.github.io/" target="_blank">Kalzn的github主页</a></div></div></div><div id="main-container"><div id="content-outer"><div id="content-inner"><article id="post"><div class="post-header"><div class="title">Scoop 安装</div><div class="container"><time class="button-hover post-date"><i class="fas fa-calendar-alt article-icon" aria-hidden="true"></i> 发表于 2023-08-03 | 更新于 2026-12-04</time><!--time.button-hover.post-date #[i.fas.fa-calendar-alt.article-icon(aria-hidden="true")] #[=__('post.modified')] #[=date(page['updated'], config.date_format)]--><div class="button-hover categories"><i class="fa fa-inbox article-icon" aria-hidden="true"></i><a class="link-a" href="/categories/2023%E5%B9%B48%E6%9C%88%E6%97%A5%E5%BF%97/">2023年8月日志</a></div><div class="button-hover tags"><i class="fa fa-tag article-icon" aria-hidden="true"></i><a class="link-a" href="/tags/Git/">Git</a><span>&nbsp;|&nbsp;</span><i class="fa fa-tag article-icon" aria-hidden="true"></i><a class="link-a" href="/tags/Scoop/">Scoop</a></div></div></div><div class="main-content"><h1 id="Scoop-安装流程（更新中）"><a href="#Scoop-安装流程（更新中）" class="headerlink" title="Scoop 安装流程（更新中）"></a>Scoop 安装流程（更新中）</h1><h2 id="1-设置一个安装目录："><a href="#1-设置一个安装目录：" class="headerlink" title="1. 设置一个安装目录："></a>1. 设置一个安装目录：</h2><img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image.png" class="" title="显示img页面">
+
+<h2 id="2-安装前准备"><a href="#2-安装前准备" class="headerlink" title="2. 安装前准备"></a>2. 安装前准备</h2><p>Windows PowerShell的版本要求：**$psversiontable.psversion.major # should be &gt;&#x3D; 5.0**</p>
+<p>查询版本号的方法：</p>
+<blockquote>
+<p><strong>先在PowerShell中输入</strong></p>
+<blockquote>
+<p>$psversiontable </p>
+</blockquote>
+<p><strong>再输入host或$host</strong></p>
+<blockquote>
+<p>host</p>
+</blockquote>
+<p><strong>如下图</strong>:</p>
+</blockquote>
+<blockquote>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-1.png" class="" title="显示img-1页面">
+</blockquote>
+</blockquote>
+<h2 id="3-在PowerShell中设置Scoop安装权限"><a href="#3-在PowerShell中设置Scoop安装权限" class="headerlink" title="3. 在PowerShell中设置Scoop安装权限"></a>3. 在PowerShell中设置Scoop安装权限</h2><p>PowerShell 执行策略必须是以下策略之一：无限制、远程签名或绕过才能执行安装程序。例如：</p>
+<blockquote>
+<p>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</p>
+</blockquote>
+<h2 id="4-自定义安装"><a href="#4-自定义安装" class="headerlink" title="4. 自定义安装"></a>4. 自定义安装</h2><p>在所在的文件夹下，输入</p>
+<blockquote>
+<p>irm get.scoop.sh -outfile ‘install.ps1’</p>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-2.png" class="" title="显示img-2页面">
+</blockquote>
+<p>当出现如下图的报错：</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-3.png" class="" title="显示img-3页面">
+</blockquote>
+<p>说明<font color=red><strong>接口方</strong></font>变更了<font color=red><strong>安全协议</strong></font>，而<font color=red><strong>客户端</strong></font>并未启用该协议。<br>解决方法：让客户端启用该协议。<br>把所有可用的协议都启用，随你服务端将来怎么换。代码如下：</p>
+<blockquote>
+<p> [Net.ServicePointManager]::SecurityProtocol &#x3D; [Net.SecurityProtocolType]::Ssl3 -bor [Net.SecurityProtocolType]::Tls -bor [Net.SecurityProtocolType]::Tls11 -bor [Net.SecurityProtocolType]::Tls12</p>
+</blockquote>
+<p>然后可以查看TLS协议是否都启用成功：</p>
+<blockquote>
+<p>[Net.ServicePointManager]:: SecurityProtocol</p>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-4.png" class="" title="显示img-4页面">
+</blockquote>
+<p>这时，安装根目录下应该有<code>install.ps1</code>:</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-5.png" class="" title="显示img-5页面">
+</blockquote>
+<p>说明<code>scoop</code>的安装脚本已经从服务器下载到本地，之后可按照不同的参数，执行如下代码进行安装：</p>
+<blockquote>
+<p>.\install.ps1 -?</p>
+</blockquote>
+<p>例如：可以将 <code>scoop</code> 安装到自定义目录，配置 <code>scoop</code> 以将全局程序安装到自定义目录，并在安装过程中绕过系统代理。</p>
+<blockquote>
+<p>.\install.ps1 -ScoopDir ‘D:\Applications\Scoop’ -ScoopGlobalDir ‘F:\GlobalScoopApps’ -NoProxy</p>
+</blockquote>
+<p>请注意，在PowerShell的管理员权限下执行时，需要在<code>.\install.ps1</code>后加入<code>-RunAsAdmin</code>，因此代码为：</p>
+<blockquote>
+<p>.\install.ps1 -RunAsAdmin -ScoopDir ‘E:\Software\Scoop’ -ScoopGlobalDir ‘E:\Software\GlobalScoopApps’ -NoProxy</p>
+</blockquote>
+<p>或者可以在设置<font color=red><strong>用户环境</strong></font>和<font color=red><strong>全局环境</strong></font>后再进行安装，代码如下：</p>
+<blockquote>
+<p>$env:SCOOP&#x3D;’E:\Software\Scoop’</p>
+<p>$env:SCOOP_GLOBAL&#x3D;’E:\Software\GlobalScoopApps’<br>[Environment]::SetEnvironmentVariable(‘SCOOP_GLOBAL’, $env:SCOOP_GLOBAL, ‘Machine’)<br>irm get.scoop.sh | iex</p>
+<p>如下图：</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-6.png" class="" title="显示img-6页面">
+</blockquote>
+</blockquote>
+<p>说明安装成功，可在自定义目录下找到Scoop文件夹：</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-7.png" class="" title="显示img-7页面">
+</blockquote>
+<p>此时输入<code>scoop update</code>，可能会出现以下错误：</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-8.png" class="" title="显示img-8页面">
+</blockquote>
+<p>说明还需要安装<code>git</code>，按照提示执行：</p>
+<blockquote>
+<p>scoop install git\</p>
+</blockquote>
+<p>会先提示安装<code>7zip</code>:</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-9.png" class="" title="显示img-9页面">
+</blockquote>
+<p>在从<code>main bucket</code>安装<code>git</code>时，中途连接断开，因而安装失败。<br>解决方法：</p>
+<blockquote>
+<p>先找到所在的bucket的Main分支：</p>
+<blockquote>
+<p>cd $env:SCOOP\buckets\Main</p>
+</blockquote>
+<p>然后在所在的Main分支目录下安装<code>git</code>:</p>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-10.png" class="" title="显示img-10页面">
+
+<p>这里的安装失败是因为网络连接失败，因而可以尝试使用机场来连接。</p>
+</blockquote>
+<p>重新连接后，安装<code>git</code>:</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-11.png" class="" title="显示img-11页面">
+</blockquote>
+<p>此时，<code>git</code>通过<code>scoop</code>安装成功。再次执行代码：</p>
+<blockquote>
+<p>scoop update</p>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-12.png" class="" title="显示img-12页面">
+</blockquote>
+<p>证明<code>scoop</code>已安装成功，且更新的镜像源已换为国内源</p>
+<h2 id="5-使用说明"><a href="#5-使用说明" class="headerlink" title="5.使用说明"></a>5.使用说明</h2><p>简单解释下子目录中其他文件夹的含义：</p>
+<ul>
+<li><code>apps</code>——所有通过<code>scoop</code>安装的软件都在里面。</li>
+<li><code>buckets</code>——管理软件的仓库，用于记录哪些软件可以安装、更新等信息，默认添加main仓库，主要包含无需GUI的软件，可手动添加其他仓库或自建仓库，具体在推荐软件仓库中介绍。</li>
+<li><code>cache</code>——软件下载后安装包暂存目录。</li>
+<li><code>persit</code>——用于储存一些用户数据，不会随软件更新而替换。</li>
+<li><code>shims</code>——用于软链接应用，使应用之间不会互相干扰，实际使用过程中无用户操作不必细究。<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-14.png" class="" title="显示img-14页面"></blockquote>
+</li>
+</ul>
+<p>以下是一些常用的命令说明：</p>
+<ul>
+<li><code>search</code>——搜索仓库中是否有相应软件。</li>
+<li><code>install</code>——安装软件。</li>
+<li><code>uninstall</code>——卸载软件。</li>
+<li><code>update</code>——更新软件。可通过scoop update *更新所有已安装软件，或通过scoop update更新所有软件仓库资料及Scoop自身而不更新软件。</li>
+<li><code>hold</code>——锁定软件阻止其更新。</li>
+<li><code>info</code>——查询软件简要信息。</li>
+<li><code>home</code>——打开浏览器进入软件官网。</li>
+</ul>
+<p>如果忘记了，可通过输入<code>scoop help</code>来查询语法，以及更多不怎么常用的操作指导：</p>
+<blockquote>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-15.png" class="" title="显示img-15页面">
+</blockquote>
+<p>例如，可以通过<code>scoop bucket known</code>来查询安装的所有bucket：</p>
+<blockquote>
+</blockquote>
+<h2 id="6-错误整理"><a href="#6-错误整理" class="headerlink" title="6. 错误整理"></a>6. 错误整理</h2><p>当出现以下错误报告：</p>
+<blockquote>
+<p><font color=red><strong>XXX : 请求被中止: 未能创建 SSL&#x2F;TLS 安全通道。</strong></font><br>或者\</p>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-13.png" class="" title="显示img-13页面">
+</blockquote>
+<p>说明启用的TLS协议不够，则再次通过执行如下代码：</p>
+<blockquote>
+<p> [Net.ServicePointManager]::SecurityProtocol &#x3D; [Net.SecurityProtocolType]::Ssl3 -bor [Net.SecurityProtocolType]::Tls -bor [Net.SecurityProtocolType]::Tls11 -bor [Net.SecurityProtocolType]::Tls12</p>
+</blockquote>
+<p>来启用所有TLS协议</p>
+<h2 id="7-相关工具对比"><a href="#7-相关工具对比" class="headerlink" title="7.相关工具对比"></a>7.相关工具对比</h2><p>同类竞品对比：</p>
+<ol>
+<li>Microsoft Store软件商店，含GUI的常规软件商店。</li>
+<li>Chocolatey，另一个第三方命令行软件管理工具。</li>
+<li>Winget，微软官方近两年的开源命令行软件管理工具。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>评价指标</strong></th>
+<th align="center"><strong>Microsoft Store</strong></th>
+<th align="center"><strong>Chocolatey</strong></th>
+<th align="center"><strong>Winget</strong></th>
+<th align="center"><strong>Scoop</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GUI</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2716;</td>
+</tr>
+<tr>
+<td>开源</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+</tr>
+<tr>
+<td>软件搜索、安装、更新</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+</tr>
+<tr>
+<td>已安装软件查看与卸载</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+</tr>
+<tr>
+<td>回滚版本与锁定版本</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2714;</td>
+</tr>
+<tr>
+<td>导出与备份</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+<td align="center">&#x2714;</td>
+</tr>
+<tr>
+<td>数据管理与清理</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2716;</td>
+<td align="center">&#x2714;</td>
+</tr>
+</tbody></table>
+<p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/463284082">此对比属于主观评价</a></p>
+<ul>
+<li><code>GUI</code>——Windows 11的Microsoft Store颜值非常高，Chocolatey有一个不怎么好看的GUI，Scoop有第三方GUI。不过实际使用下来发现命令行一行代码的体验也不差，反而清晰明了更加高效，GUI在用户体验方面也不一定是优势。</li>
+<li><code>开源</code>——我可太爱开源软件了，虽然开源软件一般不如商业软件稳定，但是我可以自己提需求甚至自己去改很是舒服。</li>
+<li><code>软件搜索、安装、更新</code>——需求中基础的基础，不能实现的话也别用了。为了更好地使用最新版的软件，体验稳定的新功能，我可是积极的更新派，但是让我去使用不稳定的beta版本当测试就不是那么愿意了。</li>
+<li><code>回滚版本与锁定版本</code>——并不是那么要紧的需求，但对于某些开发人员来说为了稳定就是非常重要的需求了。</li>
+<li><code>导出与备份</code>——并不是那么要紧的需求，但对于某些人员来说快速安装系统是非常重要的需求。</li>
+<li><code>数据管理与清理</code>——主要就是软件管理逻辑方面的需求了（强迫症需求），除了Scoop其他工具的数据管理一言难尽吧，虽然Scoop许多第三方仓库中的软件也没实现好。</li>
+</ul>
+<!-- <table>
+    <tr>
+        <th>评价指标 </th>
+        <th>Microsoft Store </th>
+        <th>pingjiazhibiao </th>
+    </tr>
+    <tr>
+        <th>pingjiazhibiao </th>
+        <th>pingjiazhibiao </th>
+        <th>pingjiazhibiao </th>
+    </tr>
+    <tr>
+        <th>pingjiazhibiao </th>
+        <th>pingjiazhibiao </th>
+        <th>pingjiazhibiao </th>
+    </tr>
+</table> -->
+
+<h2 id="8-社区提供的-bucket"><a href="#8-社区提供的-bucket" class="headerlink" title="8. 社区提供的 bucket"></a>8. 社区提供的 bucket</h2><p><strong><code>extras</code></strong> 这个 bucket 是最有用，也是我们大部分人肯定会用到的仓库。除此之外，我们可以通过这个命令查看 Scoop 还能直接识别哪些 bucket：</p>
+<blockquote>
+<p>scoop bucket known</p>
+</blockquote>
+<p>可以通过下面这个命令直接添加相应的 bucket：</p>
+<blockquote>
+<p>scoop bucket add &lt;仓库名&gt;</p>
+</blockquote>
+<p>一些相关的仓库介绍：</p>
+<ul>
+<li>extras：就是我刚刚介绍的，Scoop 官方维护的一个仓库，涵盖了大部分因为种种原因不能被收录进主仓库的常用软件。地址： <a target="_blank" rel="noopener" href="https://github.com/ScoopInstaller/Extras/tree/master">lukesampson&#x2F;scoop-extras</a></li>
+<li>nirsoft：是一个 NirSoft 开发的小工具的安装合集。NirSoft 制作了大量的（dozens and dozens）小工具，包括系统工具、网络工具、密码恢复等等，孜孜不倦、持续更新。<ul>
+<li>Bucket 地址：<a target="_blank" rel="noopener" href="https://github.com/kodybrown/scoop-nirsoft">kodybrown&#x2F;scoop-nirsoft</a></li>
+<li>NirSoft 官网地址：<a target="_blank" rel="noopener" href="http://www.nirsoft.net/">NirSoft</a></li>
+</ul>
+</li>
+<li>games：顾名思义，是游戏（和与游戏相关的工具）合集。包含了大量免费&#x2F;开源的小游戏，地址：<a target="_blank" rel="noopener" href="https://github.com/Calinou/scoop-games">Calinou&#x2F;scoop-games</a></li>
+</ul>
+<p>几个 bucket 都是 Scoop 官方维护认证的 bucket，当然我们也有很多由社区（用户）维护的 bucket。这里是一个按照 Github score（由 Star 数量、Fork 数量和 App 数量综合决定的 Github score）排列的 bucket 列表：<a target="_blank" rel="noopener" href="https://rasa.github.io/scoop-directory/search">Scoop buckets by Github score</a></p>
+<img src="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/image-16.png" class="" title="显示img-16页面">
+
+<p>搜索bucket的网站：<a target="_blank" rel="noopener" href="https://scoop.sh/#/">https://scoop.sh/#/</a></p>
+<h2 id="9-相关链接和参考"><a href="#9-相关链接和参考" class="headerlink" title="9. 相关链接和参考"></a>9. 相关链接和参考</h2><p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/594363658">Scoop 安装、配置国内镜像、备份与迁移 - FJianC的文章 - 知乎</a></p>
+<p><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/463284082">Scoop——也许是Windows平台最好用的软件（包）管理器 - 爱丽丝的人偶一号的文章 - 知乎</a></p>
+<p><a target="_blank" rel="noopener" href="https://gitee.com/glsnames/scoop-installer">scoopInstaller: scoop国内镜像优化库，能够加速scoop安装及bucket源文件，无需用户设置代理 (gitee.com)</a></p>
+<p><a target="_blank" rel="noopener" href="https://sspai.com/post/52710">给 Scoop 加上这些软件仓库，让它变成强大的 Windows 软件管理器</a></p>
+<p>官网：<a target="_blank" rel="noopener" href="https://github.com/ScoopInstaller/Install.git">https://github.com/ScoopInstaller/Install.git</a></p>
+</div><div class="post-copyright"><div class="post-copyright-author"><span class="post-copyright-meta">本文作者: </span><span class="post-copyright-info"><a href="mailto:undefined">Pbf</a></span></div><div class="post-copyright-type"><span class="post-copyright-meta">本文链接: </span><span class="post-copyright-info"><a href="https://nothing2say23.github.io/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/">https://nothing2say23.github.io/2023/08/03/Scoop-安装/</a></span></div><div class="post-copyright-notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本站点所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="https://nothing2say23.github.io">Nothing2say's Blog</a>！</span></div></div></article><div id="pagination"><div class="prev-post pull-left"><span class="line line-top"></span><span class="line line-right"></span><span class="line line-bottom"></span><span class="line line-left"></span><a href="/2026/12/02/%E5%AF%B9ODEON%E8%BD%AF%E4%BB%B6%E7%9A%84%E9%83%A8%E5%88%86%E5%8A%9F%E8%83%BD%E4%BB%BF%E7%9C%9F/"><i class="fas fa-angle-left">&nbsp;</i><span>对ODEON软件的部分功能仿真</span></a></div><div class="next-post pull-right"><span class="line line-top"></span><span class="line line-right"></span><span class="line line-bottom"></span><span class="line line-left"></span><a href="/2023/08/03/Git%E4%BB%93%E5%BA%93%E4%B8%8EHexo%E4%BB%93%E5%BA%93%E5%90%8C%E6%AD%A5/"><span>Git仓库与Hexo仓库同步</span><span>&nbsp;</span><i class="fas fa-angle-right"></i></a></div></div><!--div!= paginator()--></div></div><div class="button-hover" id="return-top"><i class="fas fa-arrow-up" aria-hidden="true"></i></div></div><div class="button-hover" id="right-side-button"><i class="fas fa-compact-disc" aria-hidden="true"></i></div><div id="right-sidebar"><div class="right-sidebar-inner"><div class="archive-widget"><div class="archive-widget-title"><i class="fas fa-archive" aria-hidden="true"></i><span>文章归档</span></div><div class="archive-list"><div class="archive-group"><div class="archive-group-header"><i class="fas fa-chevron-down archive-group-icon" aria-hidden="true"></i><span class="archive-group-label">2026年12月</span><span class="archive-group-count">2</span></div><div class="archive-group-body"><a class="archive-post-link" href="/2026/12/04/hello-world/"><span class="archive-post-title">Hello World</span><span class="archive-post-date">12-04</span></a><a class="archive-post-link" href="/2026/12/02/%E5%AF%B9ODEON%E8%BD%AF%E4%BB%B6%E7%9A%84%E9%83%A8%E5%88%86%E5%8A%9F%E8%83%BD%E4%BB%BF%E7%9C%9F/"><span class="archive-post-title">对ODEON软件的部分功能仿真</span><span class="archive-post-date">12-02</span></a></div></div><div class="archive-group"><div class="archive-group-header"><i class="fas fa-chevron-down archive-group-icon" aria-hidden="true"></i><span class="archive-group-label">2023年08月</span><span class="archive-group-count">3</span></div><div class="archive-group-body"><a class="archive-post-link" href="/2023/08/03/Scoop-%E5%AE%89%E8%A3%85/"><span class="archive-post-title">Scoop 安装</span><span class="archive-post-date">08-03</span></a><a class="archive-post-link" href="/2023/08/03/Git%E4%BB%93%E5%BA%93%E4%B8%8EHexo%E4%BB%93%E5%BA%93%E5%90%8C%E6%AD%A5/"><span class="archive-post-title">Git仓库与Hexo仓库同步</span><span class="archive-post-date">08-03</span></a><a class="archive-post-link" href="/2023/08/03/%E5%8D%9A%E5%AE%A2%E8%AE%BE%E7%BD%AE%E9%A1%B5%E9%9D%A2/"><span class="archive-post-title">博客设置页面</span><span class="archive-post-date">08-03</span></a></div></div></div></div><div class="right-sidebar-spacer"></div><div class="music-player" id="music-player"><div class="music-player-header"><i class="fas fa-music" aria-hidden="true"></i><span class="music-player-title">音乐</span><button class="music-playlist-toggle" type="button" aria-expanded="false" aria-controls="music-playlist"><i class="fas fa-list-ul" aria-hidden="true"></i><span class="music-playlist-text">播放列表</span><i class="fas fa-chevron-down music-playlist-chevron" aria-hidden="true"></i></button></div><div class="music-now-playing"><div class="music-disc"><i class="fas fa-compact-disc" aria-hidden="true"></i></div><div class="music-info"><div class="music-track-title">&nbsp;</div><div class="music-track-artist">&nbsp;</div></div></div><div class="music-progress"><div class="music-progress-bar"><div class="music-progress-fill"></div></div><div class="music-time"><span class="music-time-cur">0:00</span><span class="music-time-sep">/</span><span class="music-time-total">0:00</span></div></div><div class="music-controls"><button class="music-prev button-hover" type="button" title="上一首"><i class="fas fa-backward" aria-hidden="true"></i></button><button class="music-play button-hover" type="button" title="播放"><i class="fas fa-play" aria-hidden="true"></i></button><button class="music-next button-hover" type="button" title="下一首"><i class="fas fa-forward" aria-hidden="true"></i></button><button class="music-loop button-hover" type="button" title="顺序播放"><i class="fas fa-arrow-right" aria-hidden="true"></i><span class="music-loop-one" aria-hidden="true">1</span></button></div><div class="music-volume"><button class="music-volume-toggle" type="button" aria-label="静音" aria-pressed="false"><i class="fas fa-volume-up" aria-hidden="true"></i></button><input class="music-volume-slider" type="range" min="0" max="1" step="0.01" aria-label="音量"></div><div class="music-playlist" id="music-playlist"><div class="music-playlist-title"><i class="fas fa-list-ul" aria-hidden="true"></i><span>播放列表</span></div><div class="music-track-list"><div class="music-track-item" data-index="0"><span class="music-track-index">01</span><div class="music-track-info"><div class="music-track-title">Dawn FM</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="1"><span class="music-track-index">02</span><div class="music-track-info"><div class="music-track-title">Gasoline</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="2"><span class="music-track-index">03</span><div class="music-track-info"><div class="music-track-title">How Do I Make You Love Me?</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="3"><span class="music-track-index">04</span><div class="music-track-info"><div class="music-track-title">Take My Breath</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="4"><span class="music-track-index">05</span><div class="music-track-info"><div class="music-track-title">Sacrifice</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="5"><span class="music-track-index">06</span><div class="music-track-info"><div class="music-track-title">A Tale by Quincy</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="6"><span class="music-track-index">07</span><div class="music-track-info"><div class="music-track-title">Out of Time</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="7"><span class="music-track-index">08</span><div class="music-track-info"><div class="music-track-title">Here We Go… Again</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="8"><span class="music-track-index">09</span><div class="music-track-info"><div class="music-track-title">Best Friends</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="9"><span class="music-track-index">10</span><div class="music-track-info"><div class="music-track-title">Is There Someone Else?</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="10"><span class="music-track-index">11</span><div class="music-track-info"><div class="music-track-title">Starry Eyes</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="11"><span class="music-track-index">12</span><div class="music-track-info"><div class="music-track-title">Every Angel Is Terrifying</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="12"><span class="music-track-index">13</span><div class="music-track-info"><div class="music-track-title">Don't Break My Heart</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="13"><span class="music-track-index">14</span><div class="music-track-info"><div class="music-track-title">I Heard You're Married</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="14"><span class="music-track-index">15</span><div class="music-track-info"><div class="music-track-title">Less Than Zero</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="15"><span class="music-track-index">16</span><div class="music-track-info"><div class="music-track-title">Phantom Regret by Jim</div><div class="music-track-artist">The Weeknd</div></div></div><div class="music-track-item" data-index="16"><span class="music-track-index">17</span><div class="music-track-info"><div class="music-track-title">Main Theme_HQ.kgg</div><div class="music-track-artist">A.L.I.S.O.N</div></div></div><div class="music-track-item" data-index="17"><span class="music-track-index">18</span><div class="music-track-info"><div class="music-track-title">My jealousy</div><div class="music-track-artist">DJMAX</div></div></div><div class="music-track-item" data-index="18"><span class="music-track-index">19</span><div class="music-track-info"><div class="music-track-title">Pink + White</div><div class="music-track-artist">Frank Ocean</div></div></div><div class="music-track-item" data-index="19"><span class="music-track-index">20</span><div class="music-track-info"><div class="music-track-title">Flower In A Hurricane</div><div class="music-track-artist">Justice</div></div></div><div class="music-track-item" data-index="20"><span class="music-track-index">21</span><div class="music-track-info"><div class="music-track-title">My Only Vice</div><div class="music-track-artist">The Weeknd &amp; Justice</div></div></div></div></div></div></div></div><div id="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整右边栏宽度（拖到最右收起，双击复位）" title="拖动调整右边栏宽度（拖到最右收起，双击复位）"><span class="sidebar-resizer-grip" aria-hidden="true"></span><i class="fas fa-chevron-left sidebar-resizer-icon" aria-hidden="true"></i></div><script>// 窄屏下右侧栏开关（宽屏由 CSS 常驻显示）+ 归档下拉
+(function () {
+    var btn = document.getElementById('right-side-button');
+    var bar = document.getElementById('right-sidebar');
+    if (btn && bar) {
+        btn.addEventListener('click', function () {
+            bar.classList.toggle('open');
+        });
+        document.addEventListener('click', function (e) {
+            if (window.innerWidth < 1200 && bar.classList.contains('open')) {
+                if (!bar.contains(e.target) && !btn.contains(e.target)) {
+                    bar.classList.remove('open');
+                }
+            }
+        });
+    }
+    var headers = document.querySelectorAll('.archive-group-header');
+    for (var i = 0; i < headers.length; i++) {
+        headers[i].addEventListener('click', function () {
+            var group = this.parentNode;
+            if (group) group.classList.toggle('open');
+        });
+    }
+})();</script></div><footer><div id="footer"><div class="button-hover" id="side-button"><i class="fas fa-arrow-right"></i></div><div class="right-content"><div class="footer-stats"><span><i class="fas fa-user footer-stat-icon" aria-hidden="true" title="访问总人数"></i><span class="sr-only">访问总人数: </span><span class="footer-stat-value" id="site-total-visitors">—</span></span><span><i class="fas fa-glasses footer-stat-icon" aria-hidden="true" title="浏览总量"></i><span class="sr-only">浏览总量: </span><span class="footer-stat-value" id="site-total-views">—</span></span><span><i class="fas fa-hourglass-half footer-stat-icon" aria-hidden="true"></i><span>网站运行时间: </span><span class="footer-stat-value" id="site-uptime">—</span></span><span><span>近一周访问量: </span><span class="footer-stat-value" id="site-week-visits">—</span></span></div><div class="copyright">&copy;2023 ～ 2026 By Pbf</div></div></div></footer></div><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/thirdparty/jquery-3.3.1.min.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/thirdparty/velocity.min.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/thirdparty/jquery.mCustomScrollbar.concat.min.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/fan.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/canvas_bg.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/utils.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/scroll.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/sidebar.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/copy.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/music.js"></script><!--script(src=url)--><!--js(src=url_for(url) + '?version=' + version())--><script src="/js/stats.js"></script><!--script(src=url)--><div class="search-dialog"><div id="algolia-search-title">Algolia</div><div class="search-close-button"><i class="fa fa-times"></i></div><!--div#current-refined-values--><!--div#clear-all--><div id="search-box"></div><!--div#refinement-list--><hr><div id="hits"></div><div id="algolia-pagination"></div></div><div class="search-mask"></div><script src="/js/search/algolia.js"></script><script>if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function (err) {
+            console.error('Service Worker 注册失败：', err);
+        });
+    });
+}</script></body></html>
